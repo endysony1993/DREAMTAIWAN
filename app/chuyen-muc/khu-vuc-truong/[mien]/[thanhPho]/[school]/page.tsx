@@ -287,35 +287,7 @@ export default function SchoolHubPage({ params }: PageProps) {
                     className="object-cover"
                   />
 
-                  {/* Prev/next controls */}
-                  {school.gallery.length > 1 && (
-                    <>
-                      <button
-                        type="button"
-                        aria-label="Ảnh trước"
-                        className="absolute left-3 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-white/60 hover:bg-white/90 shadow-sm flex items-center justify-center text-dt-purple text-base font-bold"
-                        onClick={() =>
-                          setActiveImageIndex((prev) =>
-                            prev === 0 ? school.gallery!.length - 1 : prev - 1,
-                          )
-                        }
-                      >
-                        ‹
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="Ảnh tiếp theo"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-white/60 hover:bg-white/90 shadow-sm flex items-center justify-center text-dt-purple text-base font-bold"
-                        onClick={() =>
-                          setActiveImageIndex((prev) =>
-                            prev === school.gallery!.length - 1 ? 0 : prev + 1,
-                          )
-                        }
-                      >
-                        ›
-                      </button>
-                    </>
-                  )}
+                  {/* Prev/next controls removed */}
                 </div>
 
                 {school.gallery.length > 1 && (
