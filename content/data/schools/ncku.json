@@ -1,0 +1,47 @@
+{
+  "school": {
+    "id": "ncku",
+    "name_vi": "Đại học Quốc lập Thành Công",
+    "name_zh": "國立成功大學",
+    "region": "mien-nam",
+    "city": "dai-nam",
+    "address_vi": "No.1, University Rd., East Dist., Tainan City 70101, Taiwan",
+    "website": "https://www.ncku.edu.tw/",
+    "gallery": [
+      "/images/demo/ncku/1.jpg",
+      "/images/demo/ncku/2.jpg"
+    ],
+    "intro_vi": "Đại học Quốc lập Thành Công (NCKU) là một trong những trường đại học danh tiếng nhất tại Đài Loan, nổi bật với thế mạnh về kỹ thuật, khoa học và nghiên cứu ứng dụng. Trường nằm tại trung tâm thành phố Đài Nam với môi trường học tập hiện đại, giàu truyền thống học thuật và cộng đồng sinh viên quốc tế sôi động.",
+    "map_embed_url": "https://www.google.com/maps?q=National+Cheng+Kung+University&output=embed"
+  },
+  "systems": {
+    "tong-quan": {
+      "enabled": true,
+      "has_content": true,
+      "content_mdx": "content/schools/ncku/overview.mdx"
+    },
+    "he-ngon-ngu": {
+      "enabled": true,
+      "has_content": true,
+      "intakes": ["3", "6", "9", "12"],
+      "tuition_range": "29.200–32.000 ĐT/kỳ",
+      "requirements": [
+        { "label": "Trình độ", "value": "Không yêu cầu đầu vào, xếp lớp theo bài test đầu khóa" }
+      ],
+      "programs": [
+        {
+          "id": "clc",
+          "title_vi": "Chương trình Hoa ngữ NCKU",
+          "path": "/chuyen-muc/nganh-hoc-hoc-bong/he-ngon-ngu/"
+        }
+      ]
+    },
+    "he-dai-hoc": { "enabled": false, "has_content": false },
+    "he-thac-si": { "enabled": false, "has_content": false },
+    "he-tien-si": { "enabled": false, "has_content": false },
+    "he-du-bi-1-4": { "enabled": false, "has_content": false },
+    "he-vua-hoc-vua-lam": { "enabled": false, "has_content": false },
+    "he-exchange": { "enabled": false, "has_content": false },
+    "he-khac": { "enabled": false, "has_content": false }
+  }
+}

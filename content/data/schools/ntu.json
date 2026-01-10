@@ -1,0 +1,52 @@
+{
+  "school": {
+    "id": "ntu",
+    "name_vi": "Đại học Quốc Gia Đài Loan",
+    "name_zh": "國立臺灣大學",
+    "region": "mien-bac",
+    "city": "dai-bac",
+    "address_vi": "No. 1, Sec. 4, Roosevelt Rd., \nDa’an Dist.,Taipei City ",
+    "website": "https://www.ntu.edu.tw/",
+    "gallery": [
+      "/NTU.jpg",
+      "/NTU2.jpg",
+      "/NTU3.jpg",
+        "/NTU4.jpg"
+    ],
+    "intro_vi": "Đại học Quốc Gia Đài Loan (NTU) là trường đại học hàng đầu tại Đài Loan, nổi tiếng với chất lượng giảng dạy, nghiên cứu và mạng lưới cựu sinh viên rộng khắp. Khuôn viên chính nằm tại trung tâm Đài Bắc, thuận tiện cho sinh hoạt, học tập và cơ hội thực tập. NTU có thế mạnh đa ngành từ khoa học tự nhiên, kỹ thuật, kinh tế đến khoa học xã hội, thu hút đông đảo sinh viên quốc tế mỗi năm.",
+    "map_embed_url": "https://www.google.com/maps?q=National+Taiwan+University&output=embed"
+  },
+  "systems": {
+    "tong-quan": {
+      "enabled": true,
+      "has_content": true,
+      "content_mdx": "content/schools/ntu/overview.mdx"
+    },
+    "he-ngon-ngu": {
+      "enabled": true,
+      "has_content": true,
+      "intakes": ["1", "4", "7", "10"],
+      "tuition_range": "Khoảng 28.000–32.000 ĐT/kỳ (tham khảo)",
+      "requirements": [
+        {
+          "label": "Trình độ",
+          "value": "Không yêu cầu chứng chỉ tiếng Trung, làm bài test xếp lớp khi nhập học"
+        }
+      ],
+      "programs": [
+        {
+          "id": "clc-ntu",
+          "title_vi": "Chương trình Hoa ngữ NTU",
+          "path": "/chuyen-muc/nganh-hoc-hoc-bong/he-ngon-ngu/"
+        }
+      ]
+    },
+    "he-dai-hoc": { "enabled": false, "has_content": false },
+    "he-thac-si": { "enabled": false, "has_content": false },
+    "he-tien-si": { "enabled": false, "has_content": false },
+    "he-du-bi-1-4": { "enabled": false, "has_content": false },
+    "he-vua-hoc-vua-lam": { "enabled": false, "has_content": false },
+    "he-exchange": { "enabled": false, "has_content": false },
+    "he-khac": { "enabled": false, "has_content": false }
+  }
+}

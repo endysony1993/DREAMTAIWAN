@@ -1,0 +1,7 @@
+@import '../styles/tailwind.css';
+
+body {
+  background: #F7F4FB;
+  color: #1A1A1A;
+  font-family: 'Inter', 'Noto Sans TC', 'Noto Sans SC', 'Noto Sans', sans-serif;
+}

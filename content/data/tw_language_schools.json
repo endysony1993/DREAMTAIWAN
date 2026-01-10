@@ -1,0 +1,342 @@
+[
+  {
+    "id": "ntu-lang",
+    "name_vi": "國立臺灣大學\nĐại học Quốc Gia Đài Loan",
+    "slug": "ntu-hoa-ngu",
+    "region": "mien-bac",
+    "city": "dai-bac",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/NTU.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/dai-bac/ntu"
+  },
+  {
+    "id": "tamkang-lang",
+    "name_vi": "淡江大學\nĐại học Tamkang",
+    "slug": "tamkang-hoa-ngu",
+    "region": "mien-bac",
+    "city": "tan-bac",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/tamkang/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/tan-bac/tamkang/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "ntnu-lang",
+    "name_vi": "國立臺灣師範大學\nĐại học Sư phạm Quốc lập Đài Loan",
+    "slug": "ntnu-hoa-ngu",
+    "region": "mien-bac",
+    "city": "dai-bac",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/ntnu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/ntnu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "ntue-lang",
+    "name_vi": "國立臺北教育大學\nĐại học Giáo dục Quốc lập Đài Bắc",
+    "slug": "ntue-hoa-ngu",
+    "region": "mien-bac",
+    "city": "dai-bac",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/ntue/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/ntue/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "ntust-lang",
+    "name_vi": "國立臺北科技大學\nĐại học Khoa học Kỹ thuật Đài Bắc",
+    "slug": "ntust-hoa-ngu",
+    "region": "mien-bac",
+    "city": "dai-bac",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/ntust/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/ntust/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "pccu-lang",
+    "name_vi": "中國文化大學\nĐại học Văn hóa Trung Quốc",
+    "slug": "pccu-hoa-ngu",
+    "region": "mien-bac",
+    "city": "dai-bac",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/pccu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/pccu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "mcu-lang",
+    "name_vi": "銘傳大學\nĐại học Minh Truyền",
+    "slug": "mcu-hoa-ngu",
+    "region": "mien-bac",
+    "city": "tan-bac",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/mcu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/tan-bac/mcu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "fju-lang",
+    "name_vi": "輔仁大學\nĐại học Phụ Nhân",
+    "slug": "fju-hoa-ngu",
+    "region": "mien-bac",
+    "city": "tan-bac",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/fju/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/tan-bac/fju/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "nccu-lang",
+    "name_vi": "國立政治大學\nĐại học Quốc lập Chính trị",
+    "slug": "nccu-hoa-ngu",
+    "region": "mien-bac",
+    "city": "dai-bac",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/nccu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/nccu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "chuanghua-tech-lang",
+    "name_vi": "中華科技大學\nĐại học Khoa học Kỹ thuật Trung Hoa",
+    "slug": "chuanghua-tech-hoa-ngu",
+    "region": "mien-bac",
+    "city": "dai-bac",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/chuanghua-tech/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/chuanghua-tech/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "scu-lang",
+    "name_vi": "東吳大學\nĐại học Đông Ngô",
+    "slug": "scu-hoa-ngu",
+    "region": "mien-bac",
+    "city": "dai-bac",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/scu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/scu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "shu-lang",
+    "name_vi": "實踐大學\nĐại học Thực Tiễn",
+    "slug": "shu-hoa-ngu",
+    "region": "mien-bac",
+    "city": "dai-bac",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/shu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/shu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "nchu-lang",
+    "name_vi": "國立中興大學\nĐại học Quốc lập Trung Hưng",
+    "slug": "nchu-hoa-ngu",
+    "region": "mien-trung",
+    "city": "dai-trung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/nchu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/nchu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "ntcu-lang",
+    "name_vi": "國立臺中教育大學\nĐại học Giáo dục Quốc lập Đài Trung",
+    "slug": "ntcu-hoa-ngu",
+    "region": "mien-trung",
+    "city": "dai-trung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/ntcu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/ntcu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "ncut-lang",
+    "name_vi": "國立勤益科技大學\nĐại học Công nghệ Quốc lập Cần Ích",
+    "slug": "ncut-hoa-ngu",
+    "region": "mien-trung",
+    "city": "dai-trung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/ncut/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/ncut/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "fcu-lang",
+    "name_vi": "逢甲大學\nĐại học Phùng Giáp",
+    "slug": "fcu-hoa-ngu",
+    "region": "mien-trung",
+    "city": "dai-trung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/fcu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/fcu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "pu-lang",
+    "name_vi": "靜宜大學\nĐại học Tịnh Nghi",
+    "slug": "pu-hoa-ngu",
+    "region": "mien-trung",
+    "city": "dai-trung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/pu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/pu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "thu-lang",
+    "name_vi": "東海大學\nĐại học Đông Hải",
+    "slug": "thu-hoa-ngu",
+    "region": "mien-trung",
+    "city": "dai-trung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/thu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/thu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "cyut-lang",
+    "name_vi": "朝陽科技大學\nĐại học Công nghệ Triều Dương",
+    "slug": "cyut-hoa-ngu",
+    "region": "mien-trung",
+    "city": "dai-trung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/cyut/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/cyut/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "hungkuang-lang",
+    "name_vi": "弘光科技大學\nĐại học Khoa học Kỹ thuật Hoằng Quang",
+    "slug": "hungkuang-hoa-ngu",
+    "region": "mien-trung",
+    "city": "dai-trung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/hungkuang/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/hungkuang/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "au-lang",
+    "name_vi": "亞洲大學\nĐại học Á Châu",
+    "slug": "au-hoa-ngu",
+    "region": "mien-trung",
+    "city": "dai-trung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/au/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/au/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "ctust-lang",
+    "name_vi": "中臺科技大學\nĐại học Khoa học Công nghệ Trung Đài",
+    "slug": "ctust-hoa-ngu",
+    "region": "mien-trung",
+    "city": "dai-trung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/ctust/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/ctust/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "nknu-lang",
+    "name_vi": "國立高雄師範大學\nĐại học Sư phạm Quốc lập Cao Hùng",
+    "slug": "nknu-hoa-ngu",
+    "region": "mien-nam",
+    "city": "cao-hung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/nknu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/nknu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "nsysu-lang",
+    "name_vi": "國立中山大學\nĐại học Quốc lập Trung Sơn",
+    "slug": "nsysu-hoa-ngu",
+    "region": "mien-nam",
+    "city": "cao-hung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/nsysu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/nsysu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "nuk-lang",
+    "name_vi": "國立高雄大學\nĐại học Quốc lập Cao Hùng",
+    "slug": "nuk-hoa-ngu",
+    "region": "mien-nam",
+    "city": "cao-hung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/nuk/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/nuk/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "wzu-lang",
+    "name_vi": "文藻外語大學\nĐại học Ngoại ngữ Văn Tảo",
+    "slug": "wzu-hoa-ngu",
+    "region": "mien-nam",
+    "city": "cao-hung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/wzu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/wzu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "isu-lang",
+    "name_vi": "義守大學\nĐại học Nghĩa Thủ",
+    "slug": "isu-hoa-ngu",
+    "region": "mien-nam",
+    "city": "cao-hung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/isu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/isu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "kyu-lang",
+    "name_vi": "高苑科技大學\nĐại học Khoa học Kỹ thuật Cao Uyển",
+    "slug": "kyu-hoa-ngu",
+    "region": "mien-nam",
+    "city": "cao-hung",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/kyu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/kyu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "ncku-lang",
+    "name_vi": "國立成功大學\nĐại học Quốc lập Thành Công",
+    "slug": "ncku-hoa-ngu",
+    "region": "mien-nam",
+    "city": "dai-nam",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/ncku/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/dai-nam/ncku/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "stust-lang",
+    "name_vi": "南臺科技大學\nĐại học Khoa học Kỹ thuật Nam Đài",
+    "slug": "stust-hoa-ngu",
+    "region": "mien-nam",
+    "city": "dai-nam",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/stust/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/dai-nam/stust/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "ksu-lang",
+    "name_vi": "崑山科技大學\nĐại học Khoa học Kỹ thuật Côn Sơn",
+    "slug": "ksu-hoa-ngu",
+    "region": "mien-nam",
+    "city": "dai-nam",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/ksu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/dai-nam/ksu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "nptu-lang",
+    "name_vi": "國立屏東大學\nĐại học Quốc lập Bình Đông",
+    "slug": "nptu-hoa-ngu",
+    "region": "mien-nam",
+    "city": "binh-dong",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/nptu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/binh-dong/nptu/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "npust-lang",
+    "name_vi": "國立屏東科技大學\nĐại học Khoa học Kỹ thuật Quốc lập Bình Đông",
+    "slug": "npust-hoa-ngu",
+    "region": "mien-nam",
+    "city": "binh-dong",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/npust/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/binh-dong/npust/he-dao-tao/he-ngon-ngu/"
+  },
+  {
+    "id": "tcu-lang",
+    "name_vi": "慈濟大學\nĐại học Từ Tế",
+    "slug": "tcu-hoa-ngu",
+    "region": "mien-dong",
+    "city": "hoa-lien",
+    "intakes": ["1", "4", "7", "10"],
+    "image": "/images/schools/tcu/lang.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-dong/hoa-lien/tcu/he-dao-tao/he-ngon-ngu/"
+  }
+]

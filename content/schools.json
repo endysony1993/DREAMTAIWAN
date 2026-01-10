@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "ntnu",
+    "name": "國立台灣師範大學",
+    "city": "台北",
+    "type": "公立大學",
+    "desc": "台灣最知名的華語教學中心，國際學生眾多。",
+    "website": "https://www.ntnu.edu.tw/"
+  },
+  {
+    "slug": "ntu",
+    "name": "國立台灣大學",
+    "city": "台北",
+    "type": "公立大學",
+    "desc": "台灣頂尖學府，設有多元國際課程。",
+    "website": "https://www.ntu.edu.tw/"
+  }
+]
