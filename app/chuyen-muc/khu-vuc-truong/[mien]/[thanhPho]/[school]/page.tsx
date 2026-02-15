@@ -43,6 +43,16 @@ function getCityLabel(slug: string): string {
   return map[slug] ?? slug;
 }
 
+function GenericSystemPanel({ label }: { label: string }) {
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-neutral-700">
+        Đang cập nhật nội dung chi tiết cho hệ {label} tại trường này.
+      </p>
+    </div>
+  );
+}
+
 function SystemTabs({
   systems,
   activeKey,
@@ -637,7 +647,8 @@ function GraduateSystemPanel({ system }: { system: GraduateSystem }) {
 
 const datasets: Record<string, SchoolData> = {
   ncku: nckuData as SchoolData,
-  ntu: ntuData as SchoolData,
+  // ntuData has a slightly different systems shape; cast via unknown to satisfy the SchoolData type.
+  ntu: ntuData as unknown as SchoolData,
 };
 
 export default function SchoolPage({ params }: PageProps) {
