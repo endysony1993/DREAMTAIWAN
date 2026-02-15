@@ -27,19 +27,19 @@ export default function Hero() {
             </h1>
             <ul className="text-sm md:text-base font-medium mb-6 space-y-3 text-slate-700">
               <li className="flex items-start gap-3">
-                <span className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500 text-white text-xs shadow-sm">
+                <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-white text-xs shadow-sm">
                   ✓
                 </span>
                 <span>Chi phí rẻ nhất Việt Nam.</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500 text-white text-xs shadow-sm">
+                <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-white text-xs shadow-sm">
                   ✓
                 </span>
                 <span>Uy tín tuyệt đối: Chỉ thu phí sau khi đỗ.</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500 text-white text-xs shadow-sm">
+                <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-white text-xs shadow-sm">
                   ✓
                 </span>
                 <span>Lộ trình riêng: Học tiếng, chọn trường, làm hồ sơ A-Z.</span>

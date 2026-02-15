@@ -65,23 +65,7 @@ export default function LeadForm() {
         <label className="block text-sm font-medium text-dt-purple">Email</label>
         <input name="email" type="email" value={form.email} onChange={handleChange} className="w-full rounded-lg border border-dt-purple/30 px-3 py-2 mt-1 focus:ring-2 focus:ring-dt-pink outline-none" />
       </div>
-      <div>
-        <label className="block text-sm font-medium text-dt-purple">Mục tiêu</label>
-        <select name="goal" value={form.goal} onChange={handleChange} className="w-full rounded-lg border border-dt-purple/30 px-3 py-2 mt-1">
-          <option value="">Vui lòng chọn</option>
-          <option value="Learn Chinese">Học tiếng Trung</option>
-          <option value="Study in Taiwan">Du học Đài Loan</option>
-        </select>
-      </div>
-      <div>
-        <label className="block text-sm font-medium text-dt-purple">Thời gian dự kiến</label>
-        <select name="timeline" value={form.timeline} onChange={handleChange} className="w-full rounded-lg border border-dt-purple/30 px-3 py-2 mt-1">
-          <option value="">Vui lòng chọn</option>
-          <option value="1-3">1–3 tháng</option>
-          <option value="3-6">3–6 tháng</option>
-          <option value="6-12">6–12 tháng</option>
-        </select>
-      </div>
+      {/* Mục tiêu field removed per design; keep payload key for now */}
       <div>
         <label className="block text-sm font-medium text-dt-purple">Ghi chú</label>
         <textarea name="notes" value={form.notes} onChange={handleChange} rows={2} className="w-full rounded-lg border border-dt-purple/30 px-3 py-2 mt-1" />

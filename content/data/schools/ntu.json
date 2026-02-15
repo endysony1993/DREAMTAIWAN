@@ -11,7 +11,13 @@
       "/NTU.jpg",
       "/NTU2.jpg",
       "/NTU3.jpg",
-        "/NTU4.jpg"
+      "/NTU4.jpg"
+    ],
+    "dorm_gallery": [
+      "/NTU.jpg",
+      "/NTU2.jpg",
+      "/NTU3.jpg",
+      "/NTU4.jpg"
     ],
     "intro_vi": "Đại học Quốc Gia Đài Loan (NTU) là trường đại học hàng đầu tại Đài Loan, nổi tiếng với chất lượng giảng dạy, nghiên cứu và mạng lưới cựu sinh viên rộng khắp. Khuôn viên chính nằm tại trung tâm Đài Bắc, thuận tiện cho sinh hoạt, học tập và cơ hội thực tập. NTU có thế mạnh đa ngành từ khoa học tự nhiên, kỹ thuật, kinh tế đến khoa học xã hội, thu hút đông đảo sinh viên quốc tế mỗi năm.",
     "map_embed_url": "https://www.google.com/maps?q=National+Taiwan+University&output=embed"
@@ -29,8 +35,8 @@
       "tuition_range": "Khoảng 28.000–32.000 ĐT/kỳ (tham khảo)",
       "requirements": [
         {
-          "label": "Trình độ",
-          "value": "Không yêu cầu chứng chỉ tiếng Trung, làm bài test xếp lớp khi nhập học"
+          "label": "Trình độ học vấn",
+          "value": "Không yêu cầu chứng chỉ tiếng Trung, làm bài kiểm tra xếp lớp khi nhập học"
         }
       ],
       "programs": [
@@ -39,13 +45,215 @@
           "title_vi": "Chương trình Hoa ngữ NTU",
           "path": "/chuyen-muc/nganh-hoc-hoc-bong/he-ngon-ngu/"
         }
+      ],
+      "tuition_terms": [
+        { "key": "spring", "label": "Kỳ Xuân (10 tuần)" },
+        { "key": "summer", "label": "Kỳ Hè (9 tuần)" },
+        { "key": "fall", "label": "Kỳ Thu (11 tuần)" },
+        { "key": "winter", "label": "Kỳ Đông (11 tuần)" }
+      ],
+      "tuition_tracks": [
+        {
+          "label": "Học tại trường",
+          "description": "Thứ 2–6, 3 tiết/ngày (50 phút/tiết)",
+          "fees": {
+            "spring": " 154,500 TWD",
+            "summer": " 180,000 TWD",
+            "fall": " 169,950 TWD",
+            "winter": " 169,950 TWD"
+          }
+        },
+        {
+          "label": "Học online",
+          "description": "Thứ 2–6, 3 tiết/ngày (50 phút/tiết)",
+          "fees": {
+            "spring": " 123,600 TWD",
+            "summer": " 140,000 TWD",
+            "fall": " 135,960 TWD",
+            "winter": " 135,960 TWD"
+          }
+        }
       ]
     },
-    "he-dai-hoc": { "enabled": false, "has_content": false },
+    "he-dai-hoc": {
+      "enabled": true,
+      "has_content": true,
+      "tuition_title_vi": "Bảng học phí theo kỳ (tham khảo)",
+      "tuition_note_vi": "Mức phí có thể thay đổi theo từng năm học.",
+      "scholarships": [
+        {
+          "id": "ntu-bachelor",
+          "benefits_vi": [
+            "Hỗ trợ học phí tối đa 65.000 TWD/kỳ",
+            "Trợ cấp sinh hoạt 8.000 TWD/tháng"
+          ],
+          "duration_vi": "Áp dụng trong toàn bộ thời gian học chuẩn của chương trình cử nhân.",
+          "maintenance_vi": [
+            "Năm 1: GPA ≥ 3.0",
+            "Năm 2: GPA ≥ 3.2",
+            "Năm 3: GPA ≥ 3.33"
+          ],
+          "notes_vi": [
+            "Không bao gồm: phí hành chính, phí giáo sư hướng dẫn, bảo hiểm, ký túc xá, internet, tín chỉ và các phí khác."
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Trình độ học vấn",
+          "value": "Tốt nghiệp THPT (cấp 3) tại Việt Nam; GPA từ khá trở lên, khuyến nghị từ 7.5/10 để hồ sơ có tính cạnh tranh (NTU xét tuyển tổng thể hồ sơ, không công bố điểm sàn cố định)."
+        },
+        {
+          "label": "Yêu cầu ngoại ngữ",
+          "value": "Chương trình tiếng Trung: TOCFL cấp 2 trở lên hoặc HSK 4 trở lên.\nChương trình tiếng Anh: IELTS ≥ 5.5 hoặc TOEFL iBT ≥ 72, TOEIC ≥ 785."
+        },
+        {
+          "label": "Hồ sơ cơ bản",
+          "value": "Bằng tốt nghiệp THPT, Học bạ THPT và chứng chỉ ngoại ngữ phù hợp với chương trình đăng ký."
+        }
+      ],
+      "tuition_rows": [
+        {
+          "faculty": "Nghệ thuật tự do, Nhân văn, Khoa học xã hội, Luật",
+          "example_majors": "Văn học Trung, Ngôn ngữ, Lịch sử, Xã hội học, Luật...",
+          "tuition_per_semester": " 50,460 TWD"
+        },
+        {
+          "faculty": "Quản lý",
+          "example_majors": "Quản trị Kinh doanh, Tài chính, Kế toán, Marketing...",
+          "tuition_per_semester": " 51,220 TWD"
+        },
+        {
+          "faculty": "Khoa học, Tài nguyên sinh học & Nông nghiệp",
+          "example_majors": "Toán, Hóa, Sinh học, Nông nghiệp...",
+          "tuition_per_semester": " 58,520 TWD"
+        },
+        {
+          "faculty": "Khoa học đời sống",
+          "example_majors": "Sinh học phân tử, Hệ sinh thái, Khoa học đời sống...",
+          "tuition_per_semester": " 60,520 TWD"
+        },
+        {
+          "faculty": "Kỹ thuật ",
+          "example_majors": "Cơ khí, Hóa học kỹ thuật, Vật liệu, Xây dựng...",
+          "tuition_per_semester": " 58,940 TWD"
+        },
+        {
+          "faculty": "Kỹ thuật điện & Khoa học máy tính ",
+          "example_majors": "Điện, Máy tính, IT, AI...",
+          "tuition_per_semester": " 58,940 TWD"
+        },
+        {
+          "faculty": "Y học & Sức khỏe cộng đồng",
+          "example_majors": "Y học tổng hợp, Sức khỏe cộng đồng...",
+          "tuition_per_semester": " 62,100 TWD"
+        },
+        {
+          "faculty": "Khoa Y ",
+          "example_majors": "Bác sĩ Y khoa",
+          "tuition_per_semester": " 79,120 TWD"
+        },
+        {
+          "faculty": "Nha khoa",
+          "example_majors": "Ngành răng hàm mặt",
+          "tuition_per_semester": " 72,340 TWD"
+        }
+      ]
+    },
     "he-thac-si": { "enabled": false, "has_content": false },
     "he-tien-si": { "enabled": false, "has_content": false },
-    "he-du-bi-1-4": { "enabled": false, "has_content": false },
-    "he-vua-hoc-vua-lam": { "enabled": false, "has_content": false },
+    "he-thac-si-tien-si": {
+      "enabled": true,
+      "has_content": true,
+      "tuition_title_vi": "Bảng học phí theo kỳ (tham khảo)",
+      "tuition_note_vi": "Mức phí có thể thay đổi theo từng năm học.",
+      "scholarships": [
+        {
+          "id": "ntu-graduate",
+          "benefits_vi": [
+            "Miễn học phí tối đa 65.000 TWD/kỳ",
+            "Trợ cấp sinh hoạt tối thiểu 8.000 TWD/tháng cho bậc Thạc sĩ",
+            "Trợ cấp sinh hoạt từ 10.000+ TWD/tháng cho NCS Tiến sĩ khối KHXH, Luật, Quản lý",
+            "Trợ cấp sinh hoạt từ 15.000+ TWD/tháng cho NCS Tiến sĩ khối Khoa học, Kỹ thuật, Y, CNTT, Khoa học sự sống..."
+          ],
+          "duration_vi": "Thạc sĩ: tối đa 2 năm; Tiến sĩ: tối đa 4 năm.",
+          "maintenance_vi": [
+            "Được hội đồng khoa/viện đánh giá kết quả học tập và nghiên cứu hằng năm"
+          ],
+          "notes_vi": [
+            "Không bao gồm: phí hành chính, phí giáo sư hướng dẫn, bảo hiểm, ký túc xá, internet, tín chỉ và các chi phí khác.",
+            "Khuyến nghị ứng viên liên hệ trước với giáo sư hướng dẫn tiềm năng để tăng cơ hội nhận học bổng."
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Trình độ học vấn",
+          "value": "Thạc sĩ: tốt nghiệp Đại học chính quy, học lực khá trở lên (GPA ~7.0/10 giúp hồ sơ cạnh tranh).\nTiến sĩ: tốt nghiệp Thạc sĩ từ trường uy tín, có định hướng nghiên cứu và năng lực nghiên cứu rõ ràng."
+        },
+        {
+          "label": "Hồ sơ học thuật",
+          "value": "Bằng cấp cao nhất và bảng điểm kèm bản dịch tiếng Anh hoặc tiếng Trung.\nĐề cương nghiên cứu (bản thuyết minh/đề xuất nghiên cứu) – đặc biệt quan trọng với chương trình Tiến sĩ.\nBài luận mục tiêu học tập và kế hoạch học tập.\nThư giới thiệu học thuật (thường 2 thư).\nCV học thuật hoặc hồ sơ sản phẩm/portfolio (nếu ngành yêu cầu)."
+        },
+        {
+          "label": "Yêu cầu ngoại ngữ",
+          "value": "Chương trình tiếng Anh: IELTS thường từ 6.0–6.5 trở lên; TOEFL iBT ~71–90; TOEIC khoảng 800 (tùy khoa).\nChương trình tiếng Trung: khuyến nghị TOCFL Level 3–4 trở lên, một số ngành yêu cầu cao hơn."
+        },
+        {
+          "label": "Yếu tố khác",
+          "value": "Kinh nghiệm nghiên cứu hoặc thực tập liên quan.\nThành tích học thuật (giải thưởng, công trình nghiên cứu).\nCó thể có phỏng vấn trực tuyến với giáo sư hoặc hội đồng tuyển sinh."
+        }
+        
+      ],
+      "tuition_rows": [
+        {
+          "faculty": "Nghệ thuật tự do, Nhân văn, Khoa học xã hội, Luật",
+          "example_majors": "Văn học Trung, Ngôn ngữ, Lịch sử, Xã hội học, Luật...",
+          "tuition_per_semester": " 51,280 TWD"
+        },
+        {
+          "faculty": "Quản lý",
+          "example_majors": "Quản trị Kinh doanh, Tài chính, Kế toán, Marketing...",
+          "tuition_per_semester": " 57,780 TWD"
+        },
+        {
+          "faculty": "Khoa học, Tài nguyên sinh học & Nông nghiệp",
+          "example_majors": "Toán, Hóa, Sinh học, Nông nghiệp...",
+          "tuition_per_semester": " 60,720 TWD"
+        },
+        {
+          "faculty": "Kỹ thuật ",
+          "example_majors": "Cơ khí, Hóa học kỹ thuật, Vật liệu, Xây dựng...",
+          "tuition_per_semester": " 62,360 TWD"
+        },
+        {
+          "faculty": "Khoa học đời sống",
+          "example_majors": "Sinh học phân tử, Hệ sinh thái, Khoa học đời sống...",
+          "tuition_per_semester": " 51,580 TWD"
+        },
+        {
+          "faculty": "Y học & Sức khỏe cộng đồng",
+          "example_majors": "Y học tổng hợp, Sức khỏe cộng đồng...",
+          "tuition_per_semester": " 62,360 TWD"
+        },
+        {
+          "faculty": "Khoa Y ",
+          "example_majors": "Bác sĩ Y khoa",
+          "tuition_per_semester": " 78,340 TWD"
+        },
+        {
+          "faculty": "Nha khoa",
+          "example_majors": "Ngành răng hàm mặt",
+          "tuition_per_semester": " 72,460 TWD"
+        },
+        {
+          "faculty": "Chương trình đặc biệt (quốc tế / liên ngành)",
+          "example_majors": "Sức khỏe toàn cầu, các ngành đặc thù khác",
+          "tuition_per_semester": " ~80,000 TWD"
+        }
+      ]
+    },
+  
     "he-exchange": { "enabled": false, "has_content": false },
     "he-khac": { "enabled": false, "has_content": false }
   }

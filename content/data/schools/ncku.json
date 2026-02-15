@@ -11,6 +11,10 @@
       "/images/demo/ncku/1.jpg",
       "/images/demo/ncku/2.jpg"
     ],
+    "dorm_gallery": [
+      "/images/demo/ncku/1.jpg",
+      "/images/demo/ncku/2.jpg"
+    ],
     "intro_vi": "Đại học Quốc lập Thành Công (NCKU) là một trong những trường đại học danh tiếng nhất tại Đài Loan, nổi bật với thế mạnh về kỹ thuật, khoa học và nghiên cứu ứng dụng. Trường nằm tại trung tâm thành phố Đài Nam với môi trường học tập hiện đại, giàu truyền thống học thuật và cộng đồng sinh viên quốc tế sôi động.",
     "map_embed_url": "https://www.google.com/maps?q=National+Cheng+Kung+University&output=embed"
   },
@@ -26,7 +30,7 @@
       "intakes": ["3", "6", "9", "12"],
       "tuition_range": "29.200–32.000 ĐT/kỳ",
       "requirements": [
-        { "label": "Trình độ", "value": "Không yêu cầu đầu vào, xếp lớp theo bài test đầu khóa" }
+        { "label": "Trình độ học vấn", "value": "Không yêu cầu đầu vào, xếp lớp theo bài test đầu khóa" }
       ],
       "programs": [
         {

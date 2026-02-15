@@ -9,13 +9,8 @@ import ntuData from '../../../../../../content/data/schools/ntu.json';
 
 const SYSTEM_LABELS: Record<string, string> = {
   'he-ngon-ngu': 'Hệ Ngôn ngữ',
-  'he-dai-hoc': 'Đại học',
-  'he-thac-si': 'Thạc sĩ',
-  'he-tien-si': 'Tiến sĩ',
-  'he-du-bi-1-4': '1+4',
-  'he-vua-hoc-vua-lam': 'VHVL',
-  'he-exchange': 'Exchange',
-  'he-khac': 'Khác',
+  'he-dai-hoc': 'Hệ Đại học',
+  'he-thac-si-tien-si': 'Hệ Thạc sĩ & Tiến sĩ',
 };
 
 type SchoolData = typeof nckuData;
@@ -28,40 +23,24 @@ type PageProps = {
   };
 };
 
-function getRegionLabel(region: string) {
-  switch (region) {
-    case 'mien-bac':
-      return 'Miền Bắc';
-    case 'mien-trung':
-      return 'Miền Trung';
-    case 'mien-nam':
-      return 'Miền Nam';
-    case 'mien-dong':
-      return 'Miền Đông';
-    default:
-      return region;
-  }
+function getRegionLabel(slug: string): string {
+  const map: Record<string, string> = {
+    'mien-bac': 'Miền Bắc',
+    'mien-trung': 'Miền Trung ',
+    'mien-nam': 'Miền Nam',
+    'mien-dong': 'Miền Đông',
+  };
+  return map[slug] ?? slug;
 }
 
-function getCityLabel(city: string) {
-  switch (city) {
-    case 'dai-bac':
-      return 'Đài Bắc';
-    case 'tan-bac':
-      return 'Tân Bắc';
-    case 'dai-trung':
-      return 'Đài Trung';
-    case 'cao-hung':
-      return 'Cao Hùng';
-    case 'dai-nam':
-      return 'Đài Nam';
-    case 'binh-dong':
-      return 'Bình Đông';
-    case 'hoa-lien':
-      return 'Hoa Liên';
-    default:
-      return city;
-  }
+function getCityLabel(slug: string): string {
+  const map: Record<string, string> = {
+    'dai-bac': 'Đài Bắc',
+    'tan-bac': 'Tân Bắc',
+    'dai-nam': 'Đài Nam',
+    'cao-hung': 'Cao Hùng',
+  };
+  return map[slug] ?? slug;
 }
 
 function SystemTabs({
@@ -76,8 +55,12 @@ function SystemTabs({
   const allKeys = Object.keys(SYSTEM_LABELS);
 
   return (
-    <div className="mb-4">
-      <div role="tablist" aria-label="Các hệ đào tạo" className="flex gap-2 overflow-x-auto pb-1">
+    <div className="mb-4 border-b border-dt-purple/10 pb-3">
+      <div
+        role="tablist"
+        aria-label="Các hệ đào tạo"
+        className="flex w-full justify-start md:justify-center gap-2 overflow-x-auto pb-1 scrollbar-none"
+      >
         {allKeys.map((key) => {
           const isActive = key === activeKey;
           return (
@@ -86,10 +69,10 @@ function SystemTabs({
               role="tab"
               type="button"
               aria-selected={isActive}
-              className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${
+              className={`inline-flex items-center justify-center whitespace-nowrap px-4 py-2 md:px-5 md:py-2.5 rounded-full text-sm font-semibold border transition-colors flex-shrink-0 ${
                 isActive
                   ? 'bg-dt-purple text-white border-dt-purple'
-                  : 'bg-white text-dt-purple border-dt-purple/30 hover:bg-dt-purple/5'
+                  : 'bg-white text-neutral-800 border-dt-purple/30 hover:bg-dt-purple/5 hover:text-dt-purple'
               }`}
               onClick={() => onChange(key)}
             >
@@ -102,100 +85,562 @@ function SystemTabs({
   );
 }
 
-function LanguageSystemPanel({ system }: { system: SchoolData['systems']['he-ngon-ngu'] }) {
+function LanguageSystemPanel({
+  system,
+}: {
+  system: SchoolData['systems']['he-ngon-ngu'] & {
+    tuition_terms?: { key: string; label: string }[];
+    tuition_tracks?: {
+      label: string;
+      description?: string;
+      fees: Record<string, string>;
+    }[];
+  };
+}) {
   if (!system) return null;
   return (
     <div className="space-y-6">
-      <section>
-        <h3 className="text-lg font-semibold text-dt-purple mb-2">Kỳ nhập học</h3>
-        <div className="flex flex-wrap gap-2">
-          {system.intakes?.map((intake) => (
-            <span
-              key={intake}
-              className="inline-flex items-center px-3 py-1 rounded-full bg-dt-purple/10 text-dt-purple text-xs font-semibold"
-            >
-              Tháng {intake}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {system.tuition_range && (
+      {system.requirements && system.requirements.length > 0 && (
         <section>
-          <h3 className="text-lg font-semibold text-dt-purple mb-2">Học phí tham khảo</h3>
-          <p className="text-sm text-neutral-700">{system.tuition_range}</p>
+          <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
+            <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
+              Yêu cầu đầu vào
+            </h3>
+            <div className="overflow-x-auto mt-3">
+              <table className="min-w-full text-sm text-neutral-800">
+                <tbody>
+                  {system.requirements.map((item) => (
+                    <tr key={item.label} className="border-b last:border-b-0 border-neutral-200">
+                      <th className="text-left font-semibold text-dt-purple px-4 py-2 align-top w-40">
+                        {item.label}
+                      </th>
+                      <td className="px-4 py-2 text-neutral-700">
+                        {String(item.value)
+                          .split('\n')
+                          .map((line, index) => (
+                            <span key={index} className={index > 0 ? 'block' : undefined}>
+                              {line}
+                            </span>
+                          ))}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </section>
       )}
 
+      {system.tuition_terms &&
+        system.tuition_terms.length > 0 &&
+        system.tuition_tracks &&
+        system.tuition_tracks.length > 0 && (
+          <section>
+            <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
+              <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
+                Bảng học phí theo kỳ
+              </h3>
+              {/* Desktop: full table with horizontal scroll if needed */}
+              <div className="hidden md:block overflow-x-auto mt-3">
+                <table className="min-w-full text-sm text-neutral-800">
+                  <thead className="bg-dt-purple/5">
+                    <tr>
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap">
+                        Chương trình
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap">
+                        Mô tả khóa học
+                      </th>
+                      {system.tuition_terms.map((term) => (
+                        <th
+                          key={term.key}
+                          className="px-4 py-3 text-right text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap"
+                        >
+                          {term.label}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {system.tuition_tracks.map((track) => (
+                      <tr key={track.label} className="border-t border-neutral-200">
+                        <th className="px-4 py-3 text-left text-sm font-semibold text-dt-purple align-top whitespace-nowrap">
+                          {track.label}
+                        </th>
+                        <td className="px-4 py-3 text-sm text-neutral-700 align-top whitespace-nowrap">
+                          {track.description}
+                        </td>
+                        {system.tuition_terms!.map((term) => (
+                          <td
+                            key={term.key}
+                            className="px-4 py-3 text-sm text-neutral-900 font-semibold text-right align-top whitespace-nowrap"
+                          >
+                            {track.fees?.[term.key] ?? 'Đang cập nhật'}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Mobile: stacked cards for each chương trình */}
+              <div className="grid gap-4 md:hidden mt-4">
+                {system.tuition_tracks.map((track) => (
+                  <div
+                    key={track.label}
+                    className="rounded-xl border border-dt-purple/20 bg-white p-4 shadow-sm"
+                  >
+                    <div className="text-sm font-semibold text-dt-purple mb-1">{track.label}</div>
+                    {track.description && (
+                      <p className="text-xs text-neutral-700 mb-3">{track.description}</p>
+                    )}
+                    <div className="space-y-2">
+                      {system.tuition_terms!.map((term) => (
+                        <div
+                          key={term.key}
+                          className="flex items-baseline justify-between gap-3 border-t border-neutral-200 pt-2 first:border-t-0 first:pt-0"
+                        >
+                          <div className="text-[11px] font-semibold text-neutral-700">
+                            {term.label}
+                          </div>
+                          <div className="text-sm font-medium text-neutral-900">
+                            {track.fees?.[term.key] ?? 'Đang cập nhật'}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Small note under table */}
+              <p className="mt-3 text-[11px] text-neutral-500">
+                * Lịch học và thời lượng có thể thay đổi tùy từng kỳ; bảng trên mang tính tham khảo.
+              </p>
+            </div>
+          </section>
+        )}
+
+      {/* Nút "Quay lại trang tìm kiếm" được hiển thị ở cuối trang thay vì trong từng hệ. */}
+    </div>
+  );
+}
+
+function UndergraduateSystemPanel({
+  system,
+}: {
+  system: SchoolData['systems']['he-dai-hoc'] & {
+    tuition_title_vi?: string;
+    tuition_note_vi?: string;
+    tuition_rows?: {
+      faculty: string;
+      example_majors: string;
+      tuition_per_semester: string;
+    }[];
+    requirements?: {
+      label: string;
+      value: string;
+    }[];
+    scholarships?: {
+      id: string;
+      title_vi: string;
+      highlight_vi?: string;
+      benefits_vi?: string[];
+      duration_vi?: string;
+      maintenance_vi?: string[];
+      notes_vi?: string[];
+    }[];
+  };
+}) {
+  if (!system) return null;
+
+  const hasRows = Array.isArray(system.tuition_rows) && system.tuition_rows.length > 0;
+
+  if (!hasRows) {
+    return <GenericSystemPanel label="Đại học" />;
+  }
+
+  return (
+    <div className="space-y-4">
       {system.requirements && system.requirements.length > 0 && (
         <section>
-          <h3 className="text-lg font-semibold text-dt-purple mb-2">Yêu cầu đầu vào</h3>
-          <div className="overflow-x-auto rounded-xl border border-dt-purple/10 bg-white">
-            <table className="min-w-full text-sm">
+          <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
+            <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
+              Yêu cầu đầu vào
+            </h3>
+            <div className="overflow-x-auto mt-3">
+              <table className="min-w-full text-sm text-neutral-800">
+                <tbody>
+                  {system.requirements.map((item) => (
+                    <tr key={item.label} className="border-b last:border-b-0 border-neutral-200">
+                      <th className="text-left font-semibold text-dt-purple px-4 py-2 align-top w-40">
+                        {item.label}
+                      </th>
+                      <td className="px-4 py-2 text-neutral-700">
+                        {String(item.value)
+                          .split('\n')
+                          .map((line, index) => (
+                            <span key={index} className={index > 0 ? 'block' : undefined}>
+                              {line}
+                            </span>
+                          ))}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {system.scholarships && system.scholarships.length > 0 && (
+        <section>
+          <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
+            <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
+              Học bổng hệ Đại học
+            </h3>
+            <div className="space-y-4 mt-3">
+              {system.scholarships.map((scholarship) => (
+                <div
+                  key={scholarship.id}
+                  className="bg-white rounded-xl border border-dt-purple/30 shadow-sm p-4 text-sm text-neutral-700 space-y-2"
+                >
+                  <h4 className="text-base font-semibold text-dt-purple text-center">
+                    {scholarship.title_vi}
+                  </h4>
+                  {scholarship.highlight_vi && (
+                    <p className="text-sm text-neutral-700 text-center">
+                      {scholarship.highlight_vi}
+                    </p>
+                  )}
+
+                  {scholarship.benefits_vi && scholarship.benefits_vi.length > 0 && (
+                    <div>
+                      <p className="font-semibold text-neutral-800 mb-1">Quyền lợi:</p>
+                      <ul className="list-disc list-inside space-y-0.5">
+                        {scholarship.benefits_vi.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {scholarship.duration_vi && (
+                    <p className="text-sm text-neutral-700">
+                      <span className="font-semibold">Thời gian tối đa:</span> {scholarship.duration_vi}
+                    </p>
+                  )}
+
+                  {scholarship.maintenance_vi && scholarship.maintenance_vi.length > 0 && (
+                    <div>
+                      <p className="font-semibold text-neutral-800 mb-1">Điều kiện duy trì:</p>
+                      <ul className="list-disc list-inside space-y-0.5">
+                        {scholarship.maintenance_vi.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {scholarship.notes_vi && scholarship.notes_vi.length > 0 && (
+                    <div className="text-xs text-neutral-500">
+                      {scholarship.notes_vi.map((item) => (
+                        <p key={item}>{item}</p>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section>
+        <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
+          <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
+            {system.tuition_title_vi || 'Bảng học phí theo kỳ'}
+          </h3>
+
+          {/* Desktop table */}
+          <div className="hidden md:block overflow-x-auto mt-3">
+            <table className="min-w-full text-sm text-neutral-800">
+              <thead className="bg-dt-purple/5">
+                <tr>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap">
+                    Khoa / Nhóm ngành
+                  </th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap">
+                    Ngành tiêu biểu
+                  </th>
+                  <th className="px-4 py-3 text-right text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap">
+                    Tổng học phí &amp; tạp phí
+                  </th>
+                </tr>
+              </thead>
               <tbody>
-                {system.requirements.map((item) => (
-                  <tr key={item.label} className="border-b last:border-b-0 border-dt-purple/10">
-                    <th className="text-left font-semibold text-dt-purple px-4 py-2 align-top w-40">
-                      {item.label}
+                {system.tuition_rows!.map((row) => (
+                  <tr key={row.faculty} className="border-t border-neutral-200">
+                    <th className="px-4 py-3 text-left text-sm font-semibold text-dt-purple align-top whitespace-nowrap">
+                      {row.faculty}
                     </th>
-                    <td className="px-4 py-2 text-neutral-700">{item.value}</td>
+                    <td className="px-4 py-3 text-sm text-neutral-700 align-top whitespace-nowrap">
+                      {row.example_majors}
+                    </td>
+                    <td className="px-4 py-3 text-sm text-neutral-900 font-semibold text-right align-top whitespace-nowrap">
+                      {row.tuition_per_semester}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </section>
-      )}
 
-      {system.programs && system.programs.length > 0 && (
-        <section>
-          <h3 className="text-lg font-semibold text-dt-purple mb-2">Chương trình liên quan</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {system.programs.map((program) => (
-              <Link
-                key={program.id}
-                href={program.path}
-                className="block bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 hover:border-dt-purple/40 transition-colors"
+          {/* Mobile cards */}
+          <div className="grid gap-4 md:hidden mt-4">
+            {system.tuition_rows!.map((row) => (
+              <div
+                key={row.faculty}
+                className="rounded-xl border border-dt-purple/20 bg-white p-4 shadow-sm"
               >
-                <div className="text-sm font-semibold text-dt-purple mb-1">{program.title_vi}</div>
-                <div className="text-xs text-dt-orange font-semibold">Xem chi tiết →</div>
-              </Link>
+                <div className="text-sm font-semibold text-dt-purple mb-1">{row.faculty}</div>
+                <p className="text-xs text-neutral-700 mb-3">{row.example_majors}</p>
+                <div className="flex items-baseline justify-between gap-3 border-t border-neutral-200 pt-2">
+                  <div className="text-[11px] font-semibold text-neutral-700">
+                    Học phí + tạp phí / kỳ
+                  </div>
+                  <div className="text-sm font-medium text-neutral-900">
+                    {row.tuition_per_semester}
+                  </div>
+                </div>
+              </div>
             ))}
+          </div>
+
+          {system.tuition_note_vi && (
+            <p className="mt-3 text-xs text-neutral-500">
+              {system.tuition_note_vi}
+            </p>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+type GraduateSystem = {
+  enabled?: boolean;
+  tuition_title_vi?: string;
+  tuition_note_vi?: string;
+  tuition_rows?: {
+    faculty: string;
+    example_majors: string;
+    tuition_per_semester: string;
+  }[];
+  requirements?: {
+    label: string;
+    value: string;
+  }[];
+  scholarships?: {
+    id: string;
+    title_vi: string;
+    highlight_vi?: string;
+    benefits_vi?: string[];
+    duration_vi?: string;
+    maintenance_vi?: string[];
+    notes_vi?: string[];
+  }[];
+};
+
+function GraduateSystemPanel({ system }: { system: GraduateSystem }) {
+  if (!system) return null;
+
+  const hasRows = Array.isArray(system.tuition_rows) && system.tuition_rows.length > 0;
+
+  if (!hasRows) {
+    return <GenericSystemPanel label="Thạc sĩ + Tiến sĩ" />;
+  }
+
+  return (
+    <div className="space-y-4">
+      {system.requirements && system.requirements.length > 0 && (
+        <section>
+          <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
+            <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
+              Yêu cầu đầu vào
+            </h3>
+            <div className="overflow-x-auto mt-3">
+              <table className="min-w-full text-sm text-neutral-800">
+                <tbody>
+                  {system.requirements.map((item) => (
+                    <tr key={item.label} className="border-b last:border-b-0 border-neutral-200">
+                      <th className="text-left font-semibold text-dt-purple px-4 py-2 align-top w-40">
+                        {item.label}
+                      </th>
+                      <td className="px-4 py-2 text-neutral-700">
+                        {String(item.value)
+                          .split('\n')
+                          .map((line, index) => (
+                            <span key={index} className={index > 0 ? 'block' : undefined}>
+                              {line}
+                            </span>
+                          ))}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
       )}
+
+      {system.scholarships && system.scholarships.length > 0 && (
+        <section>
+          <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
+            <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
+              Học bổng hệ Thạc sĩ &amp; Tiến sĩ
+            </h3>
+            <div className="space-y-4 mt-3">
+              {system.scholarships.map((scholarship) => (
+                <div
+                  key={scholarship.id}
+                  className="bg-white rounded-xl border border-dt-purple/30 shadow-sm p-4 text-sm text-neutral-700 space-y-2"
+                >
+                  <h4 className="text-base font-semibold text-dt-purple text-center">
+                    {scholarship.title_vi}
+                  </h4>
+                  {scholarship.highlight_vi && (
+                    <p className="text-sm text-neutral-700 text-center">
+                      {scholarship.highlight_vi}
+                    </p>
+                  )}
+
+                  {scholarship.benefits_vi && scholarship.benefits_vi.length > 0 && (
+                    <div>
+                      <p className="font-semibold text-neutral-800 mb-1">Quyền lợi:</p>
+                      <ul className="list-disc list-inside space-y-0.5">
+                        {scholarship.benefits_vi.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {scholarship.duration_vi && (
+                    <p className="text-sm text-neutral-700">
+                      <span className="font-semibold">Thời gian tối đa:</span> {scholarship.duration_vi}
+                    </p>
+                  )}
+
+                  {scholarship.maintenance_vi && scholarship.maintenance_vi.length > 0 && (
+                    <div>
+                      <p className="font-semibold text-neutral-800 mb-1">Điều kiện duy trì:</p>
+                      <ul className="list-disc list-inside space-y-0.5">
+                        {scholarship.maintenance_vi.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {scholarship.notes_vi && scholarship.notes_vi.length > 0 && (
+                    <div className="text-xs text-neutral-500">
+                      {scholarship.notes_vi.map((item) => (
+                        <p key={item}>{item}</p>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section>
+        <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
+          <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
+            {system.tuition_title_vi || 'Bảng học phí theo kỳ'}
+          </h3>
+
+          {/* Desktop table */}
+          <div className="hidden md:block overflow-x-auto mt-3">
+            <table className="min-w-full text-sm text-neutral-800">
+              <thead className="bg-dt-purple/5">
+                <tr>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap">
+                    Khoa / Nhóm ngành
+                  </th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap">
+                    Ngành tiêu biểu
+                  </th>
+                  <th className="px-4 py-3 text-right text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap">
+                    Tổng học phí &amp; tạp phí
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {system.tuition_rows!.map((row) => (
+                  <tr key={row.faculty} className="border-t border-neutral-200">
+                    <th className="px-4 py-3 text-left text-sm font-semibold text-dt-purple align-top whitespace-nowrap">
+                      {row.faculty}
+                    </th>
+                    <td className="px-4 py-3 text-sm text-neutral-700 align-top whitespace-nowrap">
+                      {row.example_majors}
+                    </td>
+                    <td className="px-4 py-3 text-sm text-neutral-900 font-semibold text-right align-top whitespace-nowrap">
+                      {row.tuition_per_semester}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile cards */}
+          <div className="grid gap-4 md:hidden mt-4">
+            {system.tuition_rows!.map((row) => (
+              <div
+                key={row.faculty}
+                className="rounded-xl border border-dt-purple/20 bg-white p-4 shadow-sm"
+              >
+                <div className="text-sm font-semibold text-dt-purple mb-1">
+                  {row.faculty}
+                </div>
+                <p className="text-xs text-neutral-700 mb-3">{row.example_majors}</p>
+                <div className="flex items-baseline justify-between gap-3 border-t border-neutral-200 pt-2">
+                  <div className="text-[11px] font-semibold text-neutral-700">
+                    Học phí + tạp phí / kỳ
+                  </div>
+                  <div className="text-sm font-medium text-neutral-900">
+                    {row.tuition_per_semester}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {system.tuition_note_vi && (
+            <p className="mt-3 text-xs text-neutral-500">
+              {system.tuition_note_vi}
+            </p>
+          )}
+        </div>
+      </section>
     </div>
   );
 }
 
-function GenericSystemPanel({ label }: { label: string }) {
-  return (
-    <div className="space-y-4">
-      <p className="text-sm text-neutral-700">Đang cập nhật nội dung chi tiết cho hệ {label} tại trường này.</p>
-      {/* <div className="flex flex-wrap gap-3">
-        <Link
-          href="/contact"
-          className="inline-flex items-center px-5 py-2.5 rounded-full bg-gradient-to-r from-dt-purple to-dt-pink text-white text-sm font-semibold shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
-        >
-          Tư vấn miễn phí
-        </Link>
-        <Link
-          href="/lp/study-taiwan"
-          className="inline-flex items-center px-5 py-2.5 rounded-full border border-dt-purple/30 text-sm font-semibold text-dt-purple bg-white hover:bg-dt-purple/5 transition-colors"
-        >
-          Nhận checklist hồ sơ
-        </Link>
-      </div> */}
-    </div>
-  );
-}
+const datasets: Record<string, SchoolData> = {
+  ncku: nckuData as SchoolData,
+  ntu: ntuData as SchoolData,
+};
 
-export default function SchoolHubPage({ params }: PageProps) {
-  const datasets: Record<string, SchoolData> = {
-    ncku: nckuData as SchoolData,
-    ntu: ntuData as SchoolData,
-  };
-
+export default function SchoolPage({ params }: PageProps) {
   const data = datasets[params.school];
 
   if (!data) {
@@ -220,6 +665,8 @@ export default function SchoolHubPage({ params }: PageProps) {
 
   const activeSystemData = systems[activeSystem as keyof typeof systems] as any;
 
+  const languagePrograms = (systems as any)['he-ngon-ngu']?.programs ?? [];
+
   const fullTitle = `${school.name_zh} ${school.name_vi}`;
 
   // Auto-advance gallery every 5 seconds
@@ -238,25 +685,6 @@ export default function SchoolHubPage({ params }: PageProps) {
   return (
     <div className="py-8">
       <div className="max-w-5xl mx-auto px-4 md:px-6">
-        {/* Breadcrumb */}
-        <nav className="text-xs text-neutral-500 mb-4" aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-1">
-            <li>
-              <Link href="/" className="hover:text-dt-purple">
-                Trang chủ
-              </Link>
-            </li>
-            <li>/</li>
-            <li>
-              <Link href="/taiwan-schools" className="hover:text-dt-purple">
-                Trường học Đài Loan
-              </Link>
-            </li>
-            <li>/</li>
-            <li className="text-neutral-700">{school.name_vi}</li>
-          </ol>
-        </nav>
-
         {/* Hero + gallery */}
         <section className="mb-6">
           <div className="flex flex-col md:flex-row gap-6 items-stretch">
@@ -291,13 +719,13 @@ export default function SchoolHubPage({ params }: PageProps) {
                 </div>
 
                 {school.gallery.length > 1 && (
-                  <div className="flex gap-2 overflow-x-auto pb-1">
+                  <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
                     {school.gallery.map((src, index) => (
                       <button
                         key={`${src}-${index}`}
                         type="button"
                         onClick={() => setActiveImageIndex(index)}
-                        className={`relative h-16 w-24 md:h-18 md:w-28 rounded-xl overflow-hidden flex-shrink-0 border ${
+                        className={`relative h-16 md:h-18 rounded-xl overflow-hidden border flex-1 min-w-0 max-w-[7rem] md:max-w-[8rem] ${
                           index === activeImageIndex
                             ? 'border-dt-purple shadow-sm'
                             : 'border-transparent opacity-70 hover:opacity-100'
@@ -313,10 +741,12 @@ export default function SchoolHubPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* Quick facts + CTA below */}
-        <section className="mb-6 space-y-4">
+        {/* Quick facts */}
+        <section className="mb-6">
           <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4">
-            <h2 className="text-sm font-semibold text-dt-purple mb-3">Thông tin nhanh</h2>
+            <h2 className="text-base font-semibold text-dt-purple mb-3 border-b border-dt-purple/10 pb-2">
+              Thông tin nhanh
+            </h2>
             <div className="md:grid md:grid-cols-2 md:gap-4 items-stretch">
               <dl className="space-y-2 text-sm text-neutral-700">
                 <div className="flex">
@@ -359,30 +789,172 @@ export default function SchoolHubPage({ params }: PageProps) {
               </dl>
             </div>
           </div>
-
-          <div className="bg-dt-lavender rounded-xl border border-dt-purple/10 p-4 flex flex-col items-center gap-3 text-center">
-            <p className="text-sm text-dt-purple font-semibold">Cần tư vấn chọn hệ học phù hợp tại trường này?</p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link
-                href="/contact"
-                className="inline-flex items-center px-5 py-2.5 rounded-full bg-gradient-to-r from-dt-purple to-dt-pink text-white text-sm font-semibold shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
-              >
-                Tư vấn miễn phí
-              </Link>
-            </div>
-          </div>
         </section>
 
         {/* Tabs + system panel */}
         <section className="mb-8">
           <SystemTabs systems={systems} activeKey={activeSystem} onChange={setActiveSystem} />
+          {!activeSystemData || !activeSystemData.enabled ? (
+            <GenericSystemPanel label={SYSTEM_LABELS[activeSystem] ?? activeSystem} />
+          ) : activeSystem === 'he-ngon-ngu' ? (
+            <LanguageSystemPanel system={activeSystemData as any} />
+          ) : activeSystem === 'he-dai-hoc' ? (
+            <UndergraduateSystemPanel system={activeSystemData as any} />
+          ) : activeSystem === 'he-thac-si-tien-si' ? (
+            <GraduateSystemPanel system={activeSystemData as GraduateSystem} />
+          ) : (
+            <GenericSystemPanel label={SYSTEM_LABELS[activeSystem] ?? activeSystem} />
+          )}
+        </section>
+
+        {/* Dormitory info: moved below all academic systems */}
+        <section className="mb-6">
           <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
-            {!activeSystemData || !activeSystemData.enabled ? (
-              <GenericSystemPanel label={SYSTEM_LABELS[activeSystem] ?? activeSystem} />
-            ) : activeSystem === 'he-ngon-ngu' ? (
-              <LanguageSystemPanel system={activeSystemData as any} />
+            <h2 className="text-lg font-semibold text-dt-orange mb-3 text-center border-b border-dt-purple/10 pb-2">
+              Ký túc xá
+            </h2>
+
+            {/* Desktop table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="min-w-full text-sm table-fixed text-center text-neutral-800">
+                <thead className="bg-dt-purple/5">
+                  <tr>
+                    <th className="px-4 py-3 text-xs font-semibold text-dt-purple align-bottom w-1/3">
+                      Dorm
+                    </th>
+                    <th className="px-4 py-3 text-xs font-semibold text-dt-purple align-bottom w-1/3">
+                      Loại phòng
+                    </th>
+                    <th className="px-4 py-3 text-xs font-semibold text-dt-purple align-bottom w-1/3">
+                      Chi phí
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="text-neutral-800">
+                  <tr className="border-t border-neutral-200">
+                    <th className="px-4 py-3 text-sm font-semibold align-top w-1/3">
+                      <span className="text-dt-purple hover:text-dt-purple/90 hover:underline cursor-pointer">
+                        Prince House
+                      </span>
+                    </th>
+                    <td className="px-4 py-3 text-sm align-top w-1/3">Phòng đơn</td>
+                    <td className="px-4 py-3 text-sm text-neutral-900 font-semibold align-top w-1/3">
+                      TWD 8,590 / tháng
+                      <span className="block text-xs text-neutral-500">(đã bao gồm tiền nước)</span>
+                    </td>
+                  </tr>
+                  <tr className="border-t border-neutral-200">
+                    <th className="px-4 py-3 text-sm font-semibold align-top w-1/3">
+                      <span className="text-dt-purple hover:text-dt-purple/90 hover:underline cursor-pointer">
+                        Prince House
+                      </span>
+                    </th>
+                    <td className="px-4 py-3 text-sm align-top w-1/3">Phòng đôi</td>
+                    <td className="px-4 py-3 text-sm text-neutral-900 font-semibold align-top w-1/3">
+                      TWD 5,620 / tháng
+                      <span className="block text-xs text-neutral-500">(đã bao gồm tiền nước)</span>
+                    </td>
+                  </tr>
+                  <tr className="border-t border-neutral-200">
+                    <th className="px-4 py-3 text-sm font-semibold align-top w-1/3">
+                      <span className="text-dt-purple hover:text-dt-purple/90 hover:underline cursor-pointer">
+                        Guo Qing Dorm (IYC)
+                      </span>
+                    </th>
+                    <td className="px-4 py-3 text-sm align-top w-1/3">Phòng đôi </td>
+                    <td className="px-4 py-3 text-sm text-neutral-900 font-semibold align-top w-1/3">
+                      TWD 11,900 – 12,900 / kỳ
+                      <span className="block text-xs text-neutral-500">(đã bao gồm nước &amp; điện)</span>
+                    </td>
+                  </tr>
+                  <tr className="border-t border-neutral-200">
+                    <th className="px-4 py-3 text-sm font-semibold align-top w-1/3">
+                      <span className="text-dt-purple hover:text-dt-purple/90 hover:underline cursor-pointer">
+                        General Dorms
+                      </span>
+                    </th>
+                    <td className="px-4 py-3 text-sm align-top w-1/3">Phòng đôi hoặc phòng 4 người</td>
+                    <td className="px-4 py-3 text-sm text-neutral-900 font-semibold align-top w-1/3">
+                      TWD 7,900 – 12,900 / kỳ
+                    </td>
+                  </tr>
+                  <tr className="border-t border-neutral-200">
+                    <th className="px-4 py-3 text-sm font-semibold align-top w-1/3">
+                      <span className="text-dt-purple hover:text-dt-purple/90 hover:underline cursor-pointer">
+                        Yuantong Dorm
+                      </span>
+                    </th>
+                    <td className="px-4 py-3 text-sm align-top w-1/3">Phòng 4 người</td>
+                    <td className="px-4 py-3 text-sm text-neutral-900 font-semibold align-top w-1/3">
+                      TWD 19,000 / kỳ
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile cards */}
+            <div className="grid gap-3 md:hidden">
+              <div className="rounded-xl border border-dt-purple/20 bg-white p-3 shadow-sm">
+                <div className="text-sm font-semibold text-dt-purple">Prince House</div>
+                <p className="mt-1 text-xs text-neutral-700">Phòng đơn</p>
+                <p className="mt-2 text-sm font-semibold text-neutral-900">TWD 8,590 / tháng</p>
+                <p className="mt-1 text-[11px] text-neutral-600">(đã bao gồm tiền nước)</p>
+              </div>
+
+              <div className="rounded-xl border border-dt-purple/20 bg-white p-3 shadow-sm">
+                <div className="text-sm font-semibold text-dt-purple">Prince House</div>
+                <p className="mt-1 text-xs text-neutral-700">Phòng đôi</p>
+                <p className="mt-2 text-sm font-semibold text-neutral-900">TWD 5,620 / tháng</p>
+                <p className="mt-1 text-[11px] text-neutral-600">(đã bao gồm tiền nước)</p>
+              </div>
+
+              <div className="rounded-xl border border-dt-purple/20 bg-white p-3 shadow-sm">
+                <div className="text-sm font-semibold text-dt-purple">Guo Qing Dorm (IYC)</div>
+                <p className="mt-1 text-xs text-neutral-700">Phòng đôi (2 người)</p>
+                <p className="mt-2 text-sm font-semibold text-neutral-900">TWD 11,900 – 12,900 / kỳ</p>
+                <p className="mt-1 text-[11px] text-neutral-600">(đã bao gồm nước &amp; điện)</p>
+              </div>
+
+              <div className="rounded-xl border border-dt-purple/20 bg-white p-3 shadow-sm">
+                <div className="text-sm font-semibold text-dt-purple">General Dorms</div>
+                <p className="mt-1 text-xs text-neutral-700">Phòng đôi hoặc phòng 4 người</p>
+                <p className="mt-2 text-sm font-semibold text-neutral-900">TWD 7,900 – 12,900 / kỳ</p>
+              </div>
+
+              <div className="rounded-xl border border-dt-purple/20 bg-white p-3 shadow-sm">
+                <div className="text-sm font-semibold text-dt-purple">Yuantong Dorm</div>
+                <p className="mt-1 text-xs text-neutral-700">Phòng 4 người</p>
+                <p className="mt-2 text-sm font-semibold text-neutral-900">TWD 19,000 / kỳ</p>
+              </div>
+            </div>
+
+            <div className="mt-3 text-xs text-neutral-500 space-y-1">
+              <p>• Thông tin chi phí mang tính tham khảo và có thể thay đổi theo năm học.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Back to search page - just below dorm section */}
+        <section className="mb-8">
+          <div className="flex flex-wrap justify-center gap-4">
+            {languagePrograms.length > 0 ? (
+              languagePrograms.map((program: any) => (
+                <Link
+                  key={program.id}
+                  href={program.path}
+                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-gradient-to-r from-dt-purple to-dt-pink text-sm font-semibold text-white shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
+                >
+                  Quay lại trang tìm kiếm
+                </Link>
+              ))
             ) : (
-              <GenericSystemPanel label={SYSTEM_LABELS[activeSystem] ?? activeSystem} />
+              <Link
+                href="/taiwan-schools"
+                className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-gradient-to-r from-dt-purple to-dt-pink text-sm font-semibold text-white shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
+              >
+                Quay lại trang tìm kiếm
+              </Link>
             )}
           </div>
         </section>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getLanguageSchools, type LanguageSchool } from '../../../../lib/twLanguageSchools';
@@ -78,6 +78,7 @@ function filterSchools(
 
 function LanguageSchoolCard({ school }: { school: LanguageSchool }) {
   const [primaryName, secondaryName] = String(school.name_vi ?? '').split('\n');
+
   return (
     <article className="flex flex-col sm:flex-row bg-white rounded-xl shadow p-4 md:p-6 border border-dt-purple/10 mb-4 gap-4">
       <div className="relative w-full sm:w-40 h-40 flex-shrink-0 rounded-lg overflow-hidden bg-neutral-100">
@@ -91,6 +92,7 @@ function LanguageSchoolCard({ school }: { school: LanguageSchool }) {
           />
         )}
       </div>
+
       <div className="flex-1 flex flex-col justify-between">
         <div>
           <h3 className="text-lg md:text-xl font-bold text-dt-purple mb-2">
@@ -102,6 +104,7 @@ function LanguageSchoolCard({ school }: { school: LanguageSchool }) {
               </>
             )}
           </h3>
+
           <ul className="text-sm text-neutral-700 space-y-1 mb-3">
             <li>
               <span className="font-semibold">Khu vực:</span> {getRegionLabel(school.region)}
@@ -110,16 +113,17 @@ function LanguageSchoolCard({ school }: { school: LanguageSchool }) {
               <span className="font-semibold">Thành phố:</span> {getCityLabel(school.city)}
             </li>
             <li>
-              <span className="font-semibold">Kỳ học:</span> {school.intakes.join(' / ')}
+              <span className="font-semibold">Kỳ học:</span> Tháng {school.intakes.join(' / ')}
             </li>
           </ul>
         </div>
-        <div>
+
+        <div className="mt-2 flex justify-end">
           <Link
             href={school.detail_path}
-            className="inline-flex items-center text-sm font-semibold text-dt-orange hover:text-dt-pink transition-colors"
+            className="inline-flex items-center px-6 py-2 rounded-full bg-gradient-to-r from-dt-purple to-dt-pink text-sm font-semibold text-white shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
           >
-            Xem chi tiết →
+            Xem chi tiết
           </Link>
         </div>
       </div>
@@ -145,10 +149,34 @@ export default function LanguageProgramListingPage() {
     }
   };
 
-  const schoolOptions = useMemo(
-    () => [{ slug: 'all', name_vi: 'Tất cả trường' }, ...languageSchools.map((s) => ({ slug: s.slug, name_vi: s.name_vi }))],
-    [],
-  );
+  const cityOptions = useMemo(() => {
+    const regionToMatch = selectedRegion === 'all' ? activeRegionTab : selectedRegion;
+
+    const filteredSchools = regionToMatch
+      ? languageSchools.filter((school) => school.region === regionToMatch)
+      : languageSchools;
+
+    return Array.from(new Set(filteredSchools.map((school) => school.city))).sort();
+  }, [selectedRegion, activeRegionTab]);
+
+  const schoolOptions = useMemo(() => {
+    const regionToMatch = selectedRegion === 'all' ? activeRegionTab : selectedRegion;
+
+    let filteredSchools = languageSchools;
+
+    if (regionToMatch) {
+      filteredSchools = filteredSchools.filter((school) => school.region === regionToMatch);
+    }
+
+    if (selectedCity !== 'all') {
+      filteredSchools = filteredSchools.filter((school) => school.city === selectedCity);
+    }
+
+    return [
+      { slug: 'all', name_vi: 'Tất cả trường' },
+      ...filteredSchools.map((school) => ({ slug: school.slug, name_vi: school.name_vi })),
+    ];
+  }, [selectedRegion, activeRegionTab, selectedCity]);
 
   const filteredSchools = useMemo(
     () =>
@@ -161,6 +189,18 @@ export default function LanguageProgramListingPage() {
       }),
     [keyword, selectedRegion, selectedCity, selectedSchoolSlug, activeRegionTab],
   );
+
+  useEffect(() => {
+    if (selectedCity !== 'all' && !cityOptions.includes(selectedCity)) {
+      setSelectedCity('all');
+    }
+  }, [cityOptions, selectedCity]);
+
+  useEffect(() => {
+    if (selectedSchoolSlug !== 'all' && !schoolOptions.some((option) => option.slug === selectedSchoolSlug)) {
+      setSelectedSchoolSlug('all');
+    }
+  }, [schoolOptions, selectedSchoolSlug]);
 
   const handleRegionSelect = (value: string) => {
     setSelectedRegion(value);
@@ -207,20 +247,21 @@ export default function LanguageProgramListingPage() {
               selectedSchoolSlug={selectedSchoolSlug}
               onSchoolChange={setSelectedSchoolSlug}
               schoolOptions={schoolOptions}
+              cityOptions={cityOptions}
             />
           </aside>
 
           {/* Main panel */}
           <main>
             <section aria-label="Lọc theo khu vực" className="mb-4">
-              <div className="flex gap-2 overflow-x-auto pb-1">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {ALL_REGIONS.map((region) => {
                   const isActive = activeRegionTab === region || (!activeRegionTab && selectedRegion === region);
                   return (
                     <button
                       key={region}
                       type="button"
-                      className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${
+                      className={`w-full px-4 py-2 rounded-full text-sm font-semibold border text-center transition-colors ${
                         isActive
                           ? 'bg-dt-purple text-white border-dt-purple'
                           : 'bg-white text-dt-purple border-dt-purple/30 hover:bg-dt-purple/5'
@@ -278,6 +319,7 @@ export default function LanguageProgramListingPage() {
                 selectedSchoolSlug={selectedSchoolSlug}
                 onSchoolChange={setSelectedSchoolSlug}
                 schoolOptions={schoolOptions}
+                cityOptions={cityOptions}
               />
             </div>
           </div>
@@ -297,6 +339,7 @@ type FilterSidebarProps = {
   selectedSchoolSlug: string | 'all';
   onSchoolChange: (value: string | 'all') => void;
   schoolOptions: { slug: string; name_vi: string }[];
+  cityOptions: string[];
 };
 
 function FilterSidebar({
@@ -309,23 +352,11 @@ function FilterSidebar({
   selectedSchoolSlug,
   onSchoolChange,
   schoolOptions,
+  cityOptions,
 }: FilterSidebarProps) {
   return (
     <form className="space-y-4" aria-label="Bộ lọc Hệ Ngôn ngữ">
-      <div className="space-y-1">
-        <label htmlFor="keyword" className="block text-xs font-semibold text-dt-purple/80">
-          Từ khóa
-        </label>
-        <input
-          id="keyword"
-          type="text"
-          value={keyword}
-          onChange={(e) => onKeywordChange(e.target.value)}
-          placeholder="Tìm trường / thành phố / từ khóa..."
-          className="w-full px-3 py-2 rounded-lg border border-dt-purple/20 text-sm focus:outline-none focus:ring-2 focus:ring-dt-purple/40 focus:border-dt-purple/60"
-        />
-      </div>
-
+      {/* Hệ */}
       <div className="space-y-1">
         <label htmlFor="programType" className="block text-xs font-semibold text-dt-purple/80">
           Hệ
@@ -341,6 +372,23 @@ function FilterSidebar({
         </select>
       </div>
 
+      {/* Ngành học (tạm thời chưa khả dụng) */}
+      <div className="space-y-1">
+        <label htmlFor="major" className="block text-xs font-semibold text-dt-purple/80">
+          Ngành học
+        </label>
+        <select
+          id="major"
+          className="w-full px-3 py-2 rounded-lg border border-dt-purple/20 text-sm bg-neutral-50 text-neutral-500 cursor-not-allowed"
+          value="all"
+          disabled
+          aria-disabled="true"
+        >
+          <option value="all">Đang cập nhật</option>
+        </select>
+      </div>
+
+      {/* Khu vực */}
       <div className="space-y-1">
         <label htmlFor="region" className="block text-xs font-semibold text-dt-purple/80">
           Khu vực
@@ -360,6 +408,7 @@ function FilterSidebar({
         </select>
       </div>
 
+      {/* Thành phố */}
       <div className="space-y-1">
         <label htmlFor="city" className="block text-xs font-semibold text-dt-purple/80">
           Thành phố
@@ -371,16 +420,15 @@ function FilterSidebar({
           onChange={(e) => onCityChange(e.target.value as string | 'all')}
         >
           <option value="all">Tất cả thành phố</option>
-          {Array.from(new Set(languageSchools.map((s) => s.city)))
-            .sort()
-            .map((city) => (
-              <option key={city} value={city}>
-                {getCityLabel(city)}
-              </option>
-            ))}
+          {cityOptions.map((city) => (
+            <option key={city} value={city}>
+              {getCityLabel(city)}
+            </option>
+          ))}
         </select>
       </div>
 
+      {/* Trường */}
       <div className="space-y-1">
         <label htmlFor="school" className="block text-xs font-semibold text-dt-purple/80">
           Trường
@@ -397,6 +445,21 @@ function FilterSidebar({
             </option>
           ))}
         </select>
+      </div>
+
+      {/* Từ khóa (tìm nhanh) */}
+      <div className="space-y-1">
+        <label htmlFor="keyword" className="block text-xs font-semibold text-dt-purple/80">
+          Từ khóa 
+        </label>
+        <input
+          id="keyword"
+          type="text"
+          value={keyword}
+          onChange={(e) => onKeywordChange(e.target.value)}
+          placeholder="Nhập từ khóa..."
+          className="w-full px-3 py-2 rounded-lg border border-dt-purple/20 text-sm focus:outline-none focus:ring-2 focus:ring-dt-purple/40 focus:border-dt-purple/60"
+        />
       </div>
     </form>
   );
