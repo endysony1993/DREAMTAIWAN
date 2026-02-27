@@ -29,6 +29,7 @@
       "has_content": true,
       "intakes": ["3", "6", "9", "12"],
       "tuition_range": "29.200–32.000 ĐT/kỳ",
+      "application_deadlines": [],
       "requirements": [
         { "label": "Trình độ học vấn", "value": "Không yêu cầu đầu vào, xếp lớp theo bài test đầu khóa" }
       ],

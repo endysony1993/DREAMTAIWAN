@@ -43,6 +43,34 @@ function getCityLabel(slug: string): string {
   return map[slug] ?? slug;
 }
 
+function useIsClient() {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  return isClient;
+}
+
+function formatInstructionLanguages(langs: string[] | undefined): string {
+  if (!langs || langs.length === 0) return 'Đang cập nhật';
+  const hasEn = langs.includes('en');
+  const hasZh = langs.includes('zh');
+  if (hasEn && hasZh) return 'Tiếng Anh + Tiếng Trung';
+  if (hasEn) return 'Tiếng Anh';
+  if (hasZh) return 'Tiếng Trung';
+  return langs.join(', ');
+}
+
+function formatEntryMonths(months: string[] | undefined): string {
+  if (!months || months.length === 0) return '—';
+  const unique = Array.from(new Set(months));
+  return unique
+    .map((m) => `Tháng ${m}`)
+    .join(', ');
+}
+
 function GenericSystemPanel({ label }: { label: string }) {
   return (
     <div className="space-y-4">
@@ -81,7 +109,7 @@ function SystemTabs({
               aria-selected={isActive}
               className={`inline-flex items-center justify-center whitespace-nowrap px-4 py-2 md:px-5 md:py-2.5 rounded-full text-sm font-semibold border transition-colors flex-shrink-0 ${
                 isActive
-                  ? 'bg-dt-purple text-white border-dt-purple'
+                  ? 'bg-[#8806bb] text-white border-[#8806bb]'
                   : 'bg-white text-neutral-800 border-dt-purple/30 hover:bg-dt-purple/5 hover:text-dt-purple'
               }`}
               onClick={() => onChange(key)}
@@ -105,38 +133,96 @@ function LanguageSystemPanel({
       description?: string;
       fees: Record<string, string>;
     }[];
+    application_deadlines?: {
+      season: string;
+      deadline: string;
+    }[];
   };
 }) {
   if (!system) return null;
+  const isClient = useIsClient();
   return (
     <div className="space-y-6">
       {system.requirements && system.requirements.length > 0 && (
         <section>
           <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
-            <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
+            <h3
+              className="text-lg font-semibold text-white mb-3 text-left inline-block px-3 py-1 rounded-lg"
+              style={{ background: '#b115ee' }}
+            >
               Yêu cầu đầu vào
             </h3>
-            <div className="overflow-x-auto mt-3">
+            {/* Desktop: 2 cột, tiêu đề bên trái, nội dung bên phải */}
+            <div className="hidden md:block overflow-x-auto mt-3">
               <table className="min-w-full text-sm text-neutral-800">
                 <tbody>
                   {system.requirements.map((item) => (
-                    <tr key={item.label} className="border-b last:border-b-0 border-neutral-200">
+                    <tr
+                      key={item.label}
+                      className="border-b last:border-b-0 border-neutral-200"
+                    >
                       <th className="text-left font-semibold text-dt-purple px-4 py-2 align-top w-40">
                         {item.label}
                       </th>
                       <td className="px-4 py-2 text-neutral-700">
-                        {String(item.value)
-                          .split('\n')
-                          .map((line, index) => (
-                            <span key={index} className={index > 0 ? 'block' : undefined}>
-                              {line}
-                            </span>
-                          ))}
+                        {isClient ? (
+                          <ul className="list-disc list-inside space-y-0.5">
+                            {String(item.value)
+                              .split('\n')
+                              .map((line, index) => (
+                                <li key={index}>{line}</li>
+                              ))}
+                          </ul>
+                        ) : (
+                          String(item.value)
+                            .split('\n')
+                            .map((line, index) => (
+                              <span
+                                key={index}
+                                className={index > 0 ? 'block' : undefined}
+                              >
+                                {line}
+                              </span>
+                            ))
+                        )}
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+            </div>
+
+            {/* Mobile: tiêu đề ở trên, nội dung bên dưới */}
+            <div className="md:hidden mt-3 divide-y divide-neutral-200">
+              {system.requirements.map((item) => (
+                <div key={item.label} className="py-3">
+                  <div className="text-sm font-semibold text-dt-purple mb-1 text-center">
+                    {item.label}
+                  </div>
+                  <div className="text-sm text-neutral-700">
+                    {isClient ? (
+                      <ul className="list-disc list-inside space-y-0.5 text-left">
+                        {String(item.value)
+                          .split('\n')
+                          .map((line, index) => (
+                            <li key={index}>{line}</li>
+                          ))}
+                      </ul>
+                    ) : (
+                      String(item.value)
+                        .split('\n')
+                        .map((line, index) => (
+                          <span
+                            key={index}
+                            className={index > 0 ? 'block' : undefined}
+                          >
+                            {line}
+                          </span>
+                        ))
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -148,7 +234,10 @@ function LanguageSystemPanel({
         system.tuition_tracks.length > 0 && (
           <section>
             <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
-              <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
+              <h3
+                className="text-lg font-semibold text-white mb-3 text-left inline-block px-3 py-1 rounded-lg"
+                style={{ background: '#b115ee' }}
+              >
                 Bảng học phí theo kỳ
               </h3>
               {/* Desktop: full table with horizontal scroll if needed */}
@@ -166,6 +255,7 @@ function LanguageSystemPanel({
                         <th
                           key={term.key}
                           className="px-4 py-3 text-right text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap"
+                          suppressHydrationWarning
                         >
                           {term.label}
                         </th>
@@ -212,7 +302,10 @@ function LanguageSystemPanel({
                           key={term.key}
                           className="flex items-baseline justify-between gap-3 border-t border-neutral-200 pt-2 first:border-t-0 first:pt-0"
                         >
-                          <div className="text-[11px] font-semibold text-neutral-700">
+                          <div
+                            className="text-[11px] font-semibold text-neutral-700"
+                            suppressHydrationWarning
+                          >
                             {term.label}
                           </div>
                           <div className="text-sm font-medium text-neutral-900">
@@ -233,6 +326,77 @@ function LanguageSystemPanel({
           </section>
         )}
 
+      {system.application_deadlines &&
+        system.application_deadlines.length > 0 && (
+          <section>
+            <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
+              <h3
+                className="text-lg font-semibold text-white mb-3 text-left inline-block px-3 py-1 rounded-lg"
+                style={{ background: '#b115ee' }}
+              >
+                Hạn nộp hồ sơ
+              </h3>
+              {/* Desktop: one row, seasons as columns */}
+              <div className="hidden md:block overflow-x-auto mt-3">
+                <table className="min-w-full text-sm text-neutral-800 text-center">
+                  <thead className="bg-dt-purple/5">
+                    <tr>
+                      {system.application_deadlines.map((item: { season: string; deadline: string }) => (
+                        <th
+                          key={item.season}
+                          className="px-4 py-3 text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap"
+                        >
+                          {item.season}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-t border-neutral-200">
+                      {system.application_deadlines.map((item: { season: string; deadline: string }) => (
+                        <td
+                          key={item.season}
+                          className="px-4 py-3 text-sm text-neutral-900 font-semibold align-top whitespace-nowrap"
+                        >
+                          {item.deadline}
+                        </td>
+                      ))}
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Mobile: two-column table (season / deadline) */}
+              <div className="md:hidden overflow-x-auto mt-3">
+                <table className="min-w-full text-sm text-neutral-800">
+                  <thead className="bg-dt-purple/5">
+                    <tr>
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap">
+                        Kỳ nhập học
+                      </th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap">
+                        Hạn nộp hồ sơ
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {system.application_deadlines.map((item: { season: string; deadline: string }) => (
+                      <tr key={item.season} className="border-t border-neutral-200">
+                        <td className="px-4 py-3 text-sm font-semibold text-dt-purple align-top whitespace-nowrap">
+                          {item.season}
+                        </td>
+                        <td className="px-4 py-3 text-sm text-neutral-900 align-top whitespace-nowrap">
+                          {item.deadline}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        )}
+
       {/* Nút "Quay lại trang tìm kiếm" được hiển thị ở cuối trang thay vì trong từng hệ. */}
     </div>
   );
@@ -249,6 +413,21 @@ function UndergraduateSystemPanel({
       example_majors: string;
       tuition_per_semester: string;
     }[];
+    application_rounds?: {
+      headers: { key: string; label_vi: string }[];
+      rows: { label_vi: string; values: Record<string, string> }[];
+      notes_vi?: string[];
+    };
+  programs?: {
+    id: string;
+    level: string;
+    faculty_vi: string;
+    major_vi: string;
+    major_en: string;
+    instruction_lang: string[];
+    entry_months?: string[];
+    notes_vi?: string;
+  }[];
     requirements?: {
       label: string;
       value: string;
@@ -268,110 +447,186 @@ function UndergraduateSystemPanel({
 
   const hasRows = Array.isArray(system.tuition_rows) && system.tuition_rows.length > 0;
 
+  const hasPrograms = Array.isArray((system as any).programs) &&
+    (system as any).programs.length > 0;
+
   if (!hasRows) {
     return <GenericSystemPanel label="Đại học" />;
   }
 
   return (
     <div className="space-y-4">
+      {hasPrograms && (
+        <section>
+          <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
+            <h3
+              className="text-lg font-semibold text-white mb-3 text-left inline-block px-3 py-1 rounded-lg"
+              style={{ background: '#b115ee' }}
+            >
+              Danh sách ngành học hệ Đại học
+            </h3>
+            <div className="mt-3 space-y-6">
+              {(() => {
+                const grouped: Record<string, any[]> = {};
+                ((system as any).programs || []).forEach((p: any) => {
+                  const faculty = p.faculty_vi || 'Khác';
+                  if (!grouped[faculty]) grouped[faculty] = [];
+                  grouped[faculty].push(p);
+                });
+
+                return Object.entries(grouped).map(([faculty, list]) => (
+                  <div key={faculty} className="border-b border-neutral-200 pb-4 last:border-b-0 last:pb-0">
+                    <h4 className="text-sm md:text-base font-semibold text-neutral-900 mb-2">
+                      {faculty}
+                    </h4>
+                    <div className="overflow-x-auto">
+                      <table className="min-w-full table-fixed text-xs md:text-sm text-neutral-800">
+                        <thead className="bg-dt-purple/5">
+                          <tr>
+                            <th className="px-3 py-2 text-left font-semibold text-dt-purple align-bottom w-1/2">
+                              Ngành
+                            </th>
+                            <th className="px-3 py-2 text-center font-semibold text-dt-purple align-bottom w-1/12 whitespace-nowrap">
+                              EN
+                            </th>
+                            <th className="px-3 py-2 text-center font-semibold text-dt-purple align-bottom w-1/12 whitespace-nowrap">
+                              CH
+                            </th>
+                            <th className="px-3 py-2 text-center font-semibold text-dt-purple align-bottom w-1/4 whitespace-nowrap">
+                              EN + CH
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {list.map((p: any) => (
+                            <tr key={p.id} className="border-t border-neutral-200 align-top">
+                              <td className="px-3 py-2 text-xs md:text-sm align-top">
+                                <div className="font-semibold text-neutral-900">{p.major_vi}</div>
+                                {p.major_en && (
+                                  <div className="text-[11px] md:text-xs text-neutral-500">
+                                    {p.major_en}
+                                  </div>
+                                )}
+                              </td>
+                              <td className="px-3 py-2 text-xs md:text-sm text-center align-top whitespace-nowrap">
+                                {p.instruction_lang?.includes('en') ? '✓' : ''}
+                              </td>
+                              <td className="px-3 py-2 text-xs md:text-sm text-center align-top whitespace-nowrap">
+                                {p.instruction_lang?.includes('zh') ? '✓' : ''}
+                              </td>
+                              <td className="px-3 py-2 text-xs md:text-sm text-center align-top whitespace-nowrap">
+                                    {p.instruction_lang?.includes('en') && p.instruction_lang?.includes('zh')
+                                      ? '✓'
+                                      : ''}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ));
+              })()}
+
+              <p className="mt-1 text-[11px] md:text-xs text-neutral-500">
+                * Thông tin chỉ mang tính tham khảo, có thể thay đổi theo từng năm tuyển sinh. Vui lòng kiểm tra website chính thức của trường để cập nhật mới nhất.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
       {system.requirements && system.requirements.length > 0 && (
         <section>
           <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
-            <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
+            <h3
+              className="text-lg font-semibold text-white mb-3 text-left inline-block px-3 py-1 rounded-lg"
+              style={{ background: '#b115ee' }}
+            >
               Yêu cầu đầu vào
             </h3>
-            <div className="overflow-x-auto mt-3">
+            {/* Desktop: 2 cột, tiêu đề bên trái, nội dung bên phải */}
+            <div className="hidden md:block overflow-x-auto mt-3">
               <table className="min-w-full text-sm text-neutral-800">
                 <tbody>
                   {system.requirements.map((item) => (
-                    <tr key={item.label} className="border-b last:border-b-0 border-neutral-200">
+                    <tr
+                      key={item.label}
+                      className="border-b last:border-b-0 border-neutral-200"
+                    >
                       <th className="text-left font-semibold text-dt-purple px-4 py-2 align-top w-40">
                         {item.label}
                       </th>
                       <td className="px-4 py-2 text-neutral-700">
-                        {String(item.value)
-                          .split('\n')
-                          .map((line, index) => (
-                            <span key={index} className={index > 0 ? 'block' : undefined}>
-                              {line}
-                            </span>
-                          ))}
+                        {/* Render simple text on first SSR/CSR pass, then upgrade to bullets on client */}
+                        {useIsClient() ? (
+                          <ul className="list-disc list-inside space-y-0.5">
+                            {String(item.value)
+                              .split('\n')
+                              .map((line, index) => (
+                                <li key={index}>{line}</li>
+                              ))}
+                          </ul>
+                        ) : (
+                          String(item.value)
+                            .split('\n')
+                            .map((line, index) => (
+                              <span
+                                key={index}
+                                className={index > 0 ? 'block' : undefined}
+                              >
+                                {line}
+                              </span>
+                            ))
+                        )}
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          </div>
-        </section>
-      )}
 
-      {system.scholarships && system.scholarships.length > 0 && (
-        <section>
-          <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
-            <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
-              Học bổng hệ Đại học
-            </h3>
-            <div className="space-y-4 mt-3">
-              {system.scholarships.map((scholarship) => (
-                <div
-                  key={scholarship.id}
-                  className="bg-white rounded-xl border border-dt-purple/30 shadow-sm p-4 text-sm text-neutral-700 space-y-2"
-                >
-                  <h4 className="text-base font-semibold text-dt-purple text-center">
-                    {scholarship.title_vi}
-                  </h4>
-                  {scholarship.highlight_vi && (
-                    <p className="text-sm text-neutral-700 text-center">
-                      {scholarship.highlight_vi}
-                    </p>
-                  )}
-
-                  {scholarship.benefits_vi && scholarship.benefits_vi.length > 0 && (
-                    <div>
-                      <p className="font-semibold text-neutral-800 mb-1">Quyền lợi:</p>
-                      <ul className="list-disc list-inside space-y-0.5">
-                        {scholarship.benefits_vi.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
+            {/* Mobile: tiêu đề ở trên, nội dung bên dưới */}
+            <div className="md:hidden mt-3 divide-y divide-neutral-200">
+              {system.requirements.map((item) => (
+                <div key={item.label} className="py-3">
+                  <div className="text-sm font-semibold text-dt-purple mb-1 text-center">
+                    {item.label}
+                  </div>
+                  <div className="text-sm text-neutral-700">
+                    {useIsClient() ? (
+                      <ul className="list-disc list-inside space-y-0.5 text-left">
+                        {String(item.value)
+                          .split('\n')
+                          .map((line, index) => (
+                            <li key={index}>{line}</li>
+                          ))}
                       </ul>
-                    </div>
-                  )}
-
-                  {scholarship.duration_vi && (
-                    <p className="text-sm text-neutral-700">
-                      <span className="font-semibold">Thời gian tối đa:</span> {scholarship.duration_vi}
-                    </p>
-                  )}
-
-                  {scholarship.maintenance_vi && scholarship.maintenance_vi.length > 0 && (
-                    <div>
-                      <p className="font-semibold text-neutral-800 mb-1">Điều kiện duy trì:</p>
-                      <ul className="list-disc list-inside space-y-0.5">
-                        {scholarship.maintenance_vi.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {scholarship.notes_vi && scholarship.notes_vi.length > 0 && (
-                    <div className="text-xs text-neutral-500">
-                      {scholarship.notes_vi.map((item) => (
-                        <p key={item}>{item}</p>
-                      ))}
-                    </div>
-                  )}
+                    ) : (
+                      String(item.value)
+                        .split('\n')
+                        .map((line, index) => (
+                          <span
+                            key={index}
+                            className={index > 0 ? 'block' : undefined}
+                          >
+                            {line}
+                          </span>
+                        ))
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         </section>
       )}
-
       <section>
         <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
-          <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
+          <h3
+            className="text-lg font-semibold text-white mb-3 text-left inline-block px-3 py-1 rounded-lg"
+            style={{ background: '#b115ee' }}
+          >
             {system.tuition_title_vi || 'Bảng học phí theo kỳ'}
           </h3>
 
@@ -437,82 +692,14 @@ function UndergraduateSystemPanel({
           )}
         </div>
       </section>
-    </div>
-  );
-}
-
-type GraduateSystem = {
-  enabled?: boolean;
-  tuition_title_vi?: string;
-  tuition_note_vi?: string;
-  tuition_rows?: {
-    faculty: string;
-    example_majors: string;
-    tuition_per_semester: string;
-  }[];
-  requirements?: {
-    label: string;
-    value: string;
-  }[];
-  scholarships?: {
-    id: string;
-    title_vi: string;
-    highlight_vi?: string;
-    benefits_vi?: string[];
-    duration_vi?: string;
-    maintenance_vi?: string[];
-    notes_vi?: string[];
-  }[];
-};
-
-function GraduateSystemPanel({ system }: { system: GraduateSystem }) {
-  if (!system) return null;
-
-  const hasRows = Array.isArray(system.tuition_rows) && system.tuition_rows.length > 0;
-
-  if (!hasRows) {
-    return <GenericSystemPanel label="Thạc sĩ + Tiến sĩ" />;
-  }
-
-  return (
-    <div className="space-y-4">
-      {system.requirements && system.requirements.length > 0 && (
-        <section>
-          <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
-            <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
-              Yêu cầu đầu vào
-            </h3>
-            <div className="overflow-x-auto mt-3">
-              <table className="min-w-full text-sm text-neutral-800">
-                <tbody>
-                  {system.requirements.map((item) => (
-                    <tr key={item.label} className="border-b last:border-b-0 border-neutral-200">
-                      <th className="text-left font-semibold text-dt-purple px-4 py-2 align-top w-40">
-                        {item.label}
-                      </th>
-                      <td className="px-4 py-2 text-neutral-700">
-                        {String(item.value)
-                          .split('\n')
-                          .map((line, index) => (
-                            <span key={index} className={index > 0 ? 'block' : undefined}>
-                              {line}
-                            </span>
-                          ))}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-      )}
-
       {system.scholarships && system.scholarships.length > 0 && (
         <section>
           <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
-            <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
-              Học bổng hệ Thạc sĩ &amp; Tiến sĩ
+            <h3
+              className="text-lg font-semibold text-white mb-3 text-left inline-block px-3 py-1 rounded-lg"
+              style={{ background: '#b115ee' }}
+            >
+              Học bổng hệ Đại học
             </h3>
             <div className="space-y-4 mt-3">
               {system.scholarships.map((scholarship) => (
@@ -571,9 +758,353 @@ function GraduateSystemPanel({ system }: { system: GraduateSystem }) {
         </section>
       )}
 
+      {system.application_rounds &&
+        system.application_rounds.headers?.length > 0 &&
+        system.application_rounds.rows?.length > 0 && (
+          <section>
+            <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
+              <h3
+                className="text-lg font-semibold text-white mb-3 text-left inline-block px-3 py-1 rounded-lg"
+                style={{ background: '#b115ee' }}
+              >
+                Lịch nộp hồ sơ
+              </h3>
+              {/* Desktop: narrow 'Đợt' column, wide centered date column */}
+              <div className="hidden md:block overflow-x-auto mt-3">
+                <table className="min-w-full table-fixed text-sm text-neutral-800">
+                  <thead className="bg-dt-purple/5">
+                    <tr>
+                      {system.application_rounds.headers.map((header) => (
+                        <th
+                          key={header.key}
+                          className={
+                            'px-4 py-3 text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap ' +
+                            (header.key === 'round'
+                              ? 'text-left w-24'
+                              : 'text-center')
+                          }
+                        >
+                          {header.label_vi}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {system.application_rounds.rows.map((row) => (
+                      <tr key={row.label_vi} className="border-t border-neutral-200">
+                        {system.application_rounds!.headers.map((header, index) => {
+                          if (header.key === 'round') {
+                            return (
+                              <td
+                                key={header.key}
+                                className="px-4 py-3 text-sm font-semibold text-dt-purple align-top whitespace-nowrap w-24"
+                              >
+                                {row.label_vi}
+                              </td>
+                            );
+                          }
+                          const value = row.values?.[header.key] ?? '—';
+                          return (
+                            <td
+                              key={header.key}
+                              className="px-4 py-3 text-sm text-neutral-900 align-top whitespace-nowrap text-center"
+                            >
+                              {value}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {/* Mobile: keep existing simple table */}
+              <div className="md:hidden overflow-x-auto mt-3">
+                <table className="min-w-full text-sm text-neutral-800">
+                  <thead className="bg-dt-purple/5">
+                    <tr>
+                      {system.application_rounds.headers.map((header) => (
+                        <th
+                          key={header.key}
+                          className="px-4 py-3 text-left text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap"
+                        >
+                          {header.label_vi}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {system.application_rounds.rows.map((row) => (
+                      <tr key={row.label_vi} className="border-t border-neutral-200">
+                        {system.application_rounds!.headers.map((header) => {
+                          if (header.key === 'round') {
+                            return (
+                              <td
+                                key={header.key}
+                                className="px-4 py-3 text-sm font-semibold text-dt-purple align-top whitespace-nowrap"
+                              >
+                                {row.label_vi}
+                              </td>
+                            );
+                          }
+                          const value = row.values?.[header.key] ?? '—';
+                          return (
+                            <td
+                              key={header.key}
+                              className="px-4 py-3 text-sm text-neutral-900 align-top whitespace-nowrap"
+                            >
+                              {value}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {system.application_rounds.notes_vi &&
+                system.application_rounds.notes_vi.length > 0 && (
+                  <div className="mt-3 text-xs text-neutral-500 space-y-1">
+                    {system.application_rounds.notes_vi.map((note) => (
+                      <p key={note}>{note}</p>
+                    ))}
+                  </div>
+                )}
+            </div>
+          </section>
+        )}
+    </div>
+  );
+}
+
+type GraduateSystem = {
+  enabled?: boolean;
+  tuition_title_vi?: string;
+  tuition_note_vi?: string;
+  tuition_rows?: {
+    faculty: string;
+    example_majors: string;
+    tuition_per_semester: string;
+  }[];
+  application_rounds?: {
+    headers: { key: string; label_vi: string }[];
+    rows: { label_vi: string; values: Record<string, string> }[];
+    notes_vi?: string[];
+  };
+  programs?: {
+    id: string;
+    level: string;
+    faculty_vi: string;
+    major_vi: string;
+    major_en: string;
+    instruction_lang: string[];
+    entry_months?: string[];
+    notes_vi?: string;
+  }[];
+  requirements?: {
+    label: string;
+    value: string;
+  }[];
+  scholarships?: {
+    id: string;
+    title_vi: string;
+    highlight_vi?: string;
+    benefits_vi?: string[];
+    duration_vi?: string;
+    maintenance_vi?: string[];
+    notes_vi?: string[];
+  }[];
+};
+
+function GraduateSystemPanel({ system }: { system: GraduateSystem }) {
+  if (!system) return null;
+
+  const hasRows = Array.isArray(system.tuition_rows) && system.tuition_rows.length > 0;
+  const hasPrograms = Array.isArray(system.programs) && system.programs.length > 0;
+
+  if (!hasRows) {
+    return <GenericSystemPanel label="Thạc sĩ + Tiến sĩ" />;
+  }
+
+  return (
+    <div className="space-y-4">
+      {hasPrograms && (
+        <section>
+          <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
+            <h3
+              className="text-lg font-semibold text-white mb-3 text-left inline-block px-3 py-1 rounded-lg"
+              style={{ background: '#b115ee' }}
+            >
+              Danh sách ngành học hệ Thạc sĩ &amp; Tiến sĩ
+            </h3>
+            <p className="text-sm text-neutral-700 mb-3">
+              Xem danh sách chi tiết các ngành hệ Thạc sĩ &amp; Tiến sĩ tại trường, bao gồm khoa, ngành và ngôn ngữ giảng dạy.
+            </p>
+            <div className="space-y-6 mt-2">
+              {(() => {
+                const grouped: Record<string, any[]> = {};
+                (system.programs || []).forEach((p: any) => {
+                  const faculty = p.faculty_vi || 'Khác';
+                  if (!grouped[faculty]) grouped[faculty] = [];
+                  grouped[faculty].push(p);
+                });
+
+                return Object.entries(grouped).map(([faculty, list]) => (
+                  <div
+                    key={faculty}
+                    className="border-b border-neutral-200 pb-4 last:border-b-0 last:pb-0"
+                  >
+                    <h4 className="text-sm md:text-base font-semibold text-neutral-900 mb-2">
+                      {faculty}
+                    </h4>
+                    <div className="overflow-x-auto">
+                      <table className="min-w-full table-fixed text-xs md:text-sm text-neutral-800">
+                        <thead className="bg-dt-purple/5">
+                          <tr>
+                            <th className="px-3 py-2 text-left font-semibold text-dt-purple align-bottom w-1/2">
+                              Chương trình
+                            </th>
+                            <th className="px-3 py-2 text-center font-semibold text-dt-purple align-bottom w-1/12 whitespace-nowrap">
+                              EN
+                            </th>
+                            <th className="px-3 py-2 text-center font-semibold text-dt-purple align-bottom w-1/12 whitespace-nowrap">
+                              CH
+                            </th>
+                            <th className="px-3 py-2 text-center font-semibold text-dt-purple align-bottom w-1/4 whitespace-nowrap">
+                              EN + CH
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {list.map((p: any) => (
+                            <tr key={p.id} className="border-t border-neutral-200 align-top">
+                              <td className="px-3 py-2 text-xs md:text-sm align-top">
+                                <div className="font-semibold text-neutral-900">{p.major_vi}</div>
+                                {p.major_en && (
+                                  <div className="text-[11px] md:text-xs text-neutral-500">
+                                    {p.major_en}
+                                  </div>
+                                )}
+                              </td>
+                              <td className="px-3 py-2 text-xs md:text-sm text-center align-top whitespace-nowrap">
+                                {p.instruction_lang?.includes('en') ? '✓' : ''}
+                              </td>
+                              <td className="px-3 py-2 text-xs md:text-sm text-center align-top whitespace-nowrap">
+                                {p.instruction_lang?.includes('zh') ? '✓' : ''}
+                              </td>
+                              <td className="px-3 py-2 text-xs md:text-sm text-center align-top whitespace-nowrap">
+                                {p.instruction_lang?.includes('en') && p.instruction_lang?.includes('zh')
+                                  ? '✓'
+                                  : ''}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ));
+              })()}
+
+              <p className="mt-1 text-[11px] md:text-xs text-neutral-500">
+                * Thông tin chỉ mang tính tham khảo, có thể thay đổi theo từng năm tuyển sinh. Vui lòng kiểm tra website chính thức của trường để cập nhật mới nhất.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {system.requirements && system.requirements.length > 0 && (
+        <section>
+          <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
+            <h3
+              className="text-lg font-semibold text-white mb-3 text-left inline-block px-3 py-1 rounded-lg"
+              style={{ background: '#b115ee' }}
+            >
+              Yêu cầu đầu vào
+            </h3>
+            {/* Desktop: 2 cột, tiêu đề bên trái, nội dung bên phải */}
+            <div className="hidden md:block overflow-x-auto mt-3">
+              <table className="min-w-full text-sm text-neutral-800">
+                <tbody>
+                  {system.requirements.map((item) => (
+                    <tr
+                      key={item.label}
+                      className="border-b last:border-b-0 border-neutral-200"
+                    >
+                      <th className="text-left font-semibold text-dt-purple px-4 py-2 align-top w-40">
+                        {item.label}
+                      </th>
+                      <td className="px-4 py-2 text-neutral-700">
+                        {useIsClient() ? (
+                          <ul className="list-disc list-inside space-y-0.5">
+                            {String(item.value)
+                              .split('\n')
+                              .map((line, index) => (
+                                <li key={index}>{line}</li>
+                              ))}
+                          </ul>
+                        ) : (
+                          String(item.value)
+                            .split('\n')
+                            .map((line, index) => (
+                              <span
+                                key={index}
+                                className={index > 0 ? 'block' : undefined}
+                              >
+                                {line}
+                              </span>
+                            ))
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile: tiêu đề ở trên, nội dung bên dưới */}
+            <div className="md:hidden mt-3 divide-y divide-neutral-200">
+              {system.requirements.map((item) => (
+                <div key={item.label} className="py-3">
+                  <div className="text-sm font-semibold text-dt-purple mb-1 text-center">
+                    {item.label}
+                  </div>
+                  <div className="text-sm text-neutral-700">
+                    {useIsClient() ? (
+                      <ul className="list-disc list-inside space-y-0.5 text-left">
+                        {String(item.value)
+                          .split('\n')
+                          .map((line, index) => (
+                            <li key={index}>{line}</li>
+                          ))}
+                      </ul>
+                    ) : (
+                      String(item.value)
+                        .split('\n')
+                        .map((line, index) => (
+                          <span
+                            key={index}
+                            className={index > 0 ? 'block' : undefined}
+                          >
+                            {line}
+                          </span>
+                        ))
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section>
         <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
-          <h3 className="text-lg font-semibold text-dt-orange mb-2 text-center">
+          <h3
+            className="text-lg font-semibold text-white mb-3 text-left inline-block px-3 py-1 rounded-lg"
+            style={{ background: '#b115ee' }}
+          >
             {system.tuition_title_vi || 'Bảng học phí theo kỳ'}
           </h3>
 
@@ -641,6 +1172,177 @@ function GraduateSystemPanel({ system }: { system: GraduateSystem }) {
           )}
         </div>
       </section>
+
+      {system.scholarships && system.scholarships.length > 0 && (
+        <section>
+          <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
+            <h3
+              className="text-lg font-semibold text-white mb-3 text-left inline-block px-3 py-1 rounded-lg"
+              style={{ background: '#b115ee' }}
+            >
+              Học bổng hệ Thạc sĩ &amp; Tiến sĩ
+            </h3>
+            <div className="space-y-4 mt-3">
+              {system.scholarships.map((scholarship) => (
+                <div
+                  key={scholarship.id}
+                  className="bg-white rounded-xl border border-dt-purple/30 shadow-sm p-4 text-sm text-neutral-700 space-y-2"
+                >
+                  <h4 className="text-base font-semibold text-dt-purple text-center">
+                    {scholarship.title_vi}
+                  </h4>
+                  {scholarship.highlight_vi && (
+                    <p className="text-sm text-neutral-700 text-center">
+                      {scholarship.highlight_vi}
+                    </p>
+                  )}
+
+                  {scholarship.benefits_vi && scholarship.benefits_vi.length > 0 && (
+                    <div>
+                      <p className="font-semibold text-neutral-800 mb-1">Quyền lợi:</p>
+                      <ul className="list-disc list-inside space-y-0.5">
+                        {scholarship.benefits_vi.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {scholarship.duration_vi && (
+                    <p className="text-sm text-neutral-700">
+                      <span className="font-semibold">Thời gian tối đa:</span>{' '}
+                      {scholarship.duration_vi}
+                    </p>
+                  )}
+
+                  {scholarship.maintenance_vi && scholarship.maintenance_vi.length > 0 && (
+                    <div>
+                      <p className="font-semibold text-neutral-800 mb-1">Điều kiện duy trì:</p>
+                      <ul className="list-disc list-inside space-y-0.5">
+                        {scholarship.maintenance_vi.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {scholarship.notes_vi && scholarship.notes_vi.length > 0 && (
+                    <div className="text-xs text-neutral-500">
+                      {scholarship.notes_vi.map((item) => (
+                        <p key={item}>{item}</p>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {system.application_rounds &&
+        system.application_rounds.headers?.length > 0 &&
+        system.application_rounds.rows?.length > 0 && (
+          <section>
+            <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
+              <h3
+                className="text-lg font-semibold text-white mb-3 text-left inline-block px-3 py-1 rounded-lg"
+                style={{ background: '#b115ee' }}
+              >
+                Lịch nộp hồ sơ
+              </h3>
+
+              {/* Desktop: full table with balanced columns */}
+              <div className="hidden md:block overflow-x-auto mt-3">
+                <table className="min-w-full table-fixed text-sm text-neutral-800">
+                  <thead className="bg-dt-purple/5">
+                    <tr>
+                      {system.application_rounds.headers.map((header) => (
+                        <th
+                          key={header.key}
+                          className={
+                            'px-4 py-3 text-xs font-semibold text-dt-purple align-bottom whitespace-nowrap ' +
+                            (header.key === 'round'
+                              ? 'text-left w-24'
+                              : 'text-center w-1/2')
+                          }
+                        >
+                          {header.label_vi}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {system.application_rounds.rows.map((row) => (
+                      <tr key={row.label_vi} className="border-t border-neutral-200">
+                        {system.application_rounds!.headers.map((header) => {
+                          if (header.key === 'round') {
+                            return (
+                              <td
+                                key={header.key}
+                                className="px-4 py-3 text-sm font-semibold text-dt-purple align-top whitespace-nowrap w-24"
+                              >
+                                {row.label_vi}
+                              </td>
+                            );
+                          }
+                          const value = row.values?.[header.key] ?? '—';
+                          return (
+                            <td
+                              key={header.key}
+                              className="px-4 py-3 text-sm text-neutral-900 align-top whitespace-nowrap text-center"
+                            >
+                              {value}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Mobile: stacked cards per round */}
+              <div className="md:hidden mt-3 space-y-3">
+                {system.application_rounds.rows.map((row) => (
+                  <div
+                    key={row.label_vi}
+                    className="rounded-xl border border-dt-purple/20 bg-white p-3 shadow-sm text-sm text-neutral-800"
+                  >
+                    <div className="font-semibold text-dt-purple mb-1">{row.label_vi}</div>
+                    <div className="space-y-1">
+                      {system.application_rounds!.headers
+                        .filter((h) => h.key !== 'round')
+                        .map((header) => {
+                          const value = row.values?.[header.key] ?? '—';
+                          if (!value || value === '—') return null;
+                          return (
+                            <div key={header.key} className="flex justify-between gap-2">
+                              <span className="text-xs font-semibold text-neutral-600">
+                                {header.label_vi}
+                              </span>
+                              <span className="text-xs text-neutral-900 text-right">
+                                {value}
+                              </span>
+                            </div>
+                          );
+                        })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {system.application_rounds.notes_vi &&
+                system.application_rounds.notes_vi.length > 0 && (
+                  <div className="mt-3 text-xs text-neutral-500 space-y-1">
+                    {system.application_rounds.notes_vi.map((note) => (
+                      <p key={note}>{note}</p>
+                    ))}
+                  </div>
+                )}
+            </div>
+          </section>
+        )}
     </div>
   );
 }
@@ -704,17 +1406,42 @@ export default function SchoolPage({ params }: PageProps) {
                 <span className="block">{school.name_zh}</span>
                 <span className="block text-xl md:text-2xl text-dt-purple/80">{school.name_vi}</span>
               </h1>
-              <div className="flex flex-wrap items-center gap-2 mb-3 text-xs">
-                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-dt-purple/10 text-dt-purple font-semibold">
-                  {getRegionLabel(school.region)}
-                </span>
-                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-dt-orange/10 text-dt-orange font-semibold">
-                  {getCityLabel(school.city)}
-                </span>
-              </div>
               {school.intro_vi && (
                 <p className="text-sm text-neutral-700 leading-relaxed mb-3">{school.intro_vi}</p>
               )}
+              <dl className="space-y-1 text-xs text-neutral-700">
+                <div className="flex">
+                  <dt className="w-24 text-neutral-500">Khu vực</dt>
+                  <dd>{getRegionLabel(school.region)}</dd>
+                </div>
+                <div className="flex">
+                  <dt className="w-24 text-neutral-500">Thành phố</dt>
+                  <dd>{getCityLabel(school.city)}</dd>
+                </div>
+                {school.address_vi && (
+                  <div className="flex">
+                    <dt className="w-24 text-neutral-500">Địa chỉ</dt>
+                    <dd className="leading-snug md:whitespace-nowrap">
+                      {String(school.address_vi).replace(/\n/g, ' ')}
+                    </dd>
+                  </div>
+                )}
+                {school.website && (
+                  <div className="flex">
+                    <dt className="w-24 text-neutral-500">Website</dt>
+                    <dd>
+                      <a
+                        href={school.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-dt-orange font-semibold hover:text-dt-pink"
+                      >
+                        {school.website}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+              </dl>
             </div>
             {school.gallery && school.gallery.length > 0 && (
               <div className="w-full md:w-1/2 flex-shrink-0">
@@ -752,56 +1479,6 @@ export default function SchoolPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* Quick facts */}
-        <section className="mb-6">
-          <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4">
-            <h2 className="text-base font-semibold text-dt-purple mb-3 border-b border-dt-purple/10 pb-2">
-              Thông tin nhanh
-            </h2>
-            <div className="md:grid md:grid-cols-2 md:gap-4 items-stretch">
-              <dl className="space-y-2 text-sm text-neutral-700">
-                <div className="flex">
-                  <dt className="w-28 text-neutral-500">Khu vực</dt>
-                  <dd>{getRegionLabel(school.region)}</dd>
-                </div>
-                <div className="flex">
-                  <dt className="w-28 text-neutral-500">Thành phố</dt>
-                  <dd>{getCityLabel(school.city)}</dd>
-                </div>
-                {school.address_vi && (
-                  <div className="flex">
-                    <dt className="w-28 text-neutral-500">Địa chỉ</dt>
-                    <dd className="leading-snug">
-                      {String(school.address_vi)
-                        .split('\n')
-                        .map((line, index) => (
-                          <span key={index} className={index > 0 ? 'block' : undefined}>
-                            {line}
-                          </span>
-                        ))}
-                    </dd>
-                  </div>
-                )}
-                {school.website && (
-                  <div className="flex">
-                    <dt className="w-28 text-neutral-500">Website</dt>
-                    <dd>
-                      <a
-                        href={school.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-dt-orange font-semibold hover:text-dt-pink"
-                      >
-                        {school.website}
-                      </a>
-                    </dd>
-                  </div>
-                )}
-              </dl>
-            </div>
-          </div>
-        </section>
-
         {/* Tabs + system panel */}
         <section className="mb-8">
           <SystemTabs systems={systems} activeKey={activeSystem} onChange={setActiveSystem} />
@@ -821,7 +1498,10 @@ export default function SchoolPage({ params }: PageProps) {
         {/* Dormitory info: moved below all academic systems */}
         <section className="mb-6">
           <div className="bg-white rounded-xl border border-dt-purple/10 shadow-sm p-4 md:p-5">
-            <h2 className="text-lg font-semibold text-dt-orange mb-3 text-center border-b border-dt-purple/10 pb-2">
+            <h2
+              className="text-lg font-semibold text-white mb-3 text-left inline-block px-3 py-1 rounded-lg"
+              style={{ background: '#b115ee' }}
+            >
               Ký túc xá
             </h2>
 

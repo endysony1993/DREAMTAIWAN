@@ -1,0 +1,44 @@
+[
+  {
+    "school_id": "ntu",
+    "school_slug": "ntu",
+    "school_name_vi": "Đại học Quốc Gia Đài Loan",
+    "system_key": "he-dai-hoc",
+    "level": "bachelor",
+    "faculty_vi": "Quản lý",
+    "major_vi": "Kinh tế học",
+    "major_en": "Economics",
+    "instruction_lang": ["en"],
+    "region": "mien-bac",
+    "city": "dai-bac",
+    "school_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/ntu"
+  },
+  {
+    "school_id": "ntu",
+    "school_slug": "ntu",
+    "school_name_vi": "Đại học Quốc Gia Đài Loan",
+    "system_key": "he-dai-hoc",
+    "level": "bachelor",
+    "faculty_vi": "Kỹ thuật điện & Khoa học máy tính",
+    "major_vi": "Khoa học Máy tính & CNTT",
+    "major_en": "Computer Science and Information Engineering",
+    "instruction_lang": ["en", "zh"],
+    "region": "mien-bac",
+    "city": "dai-bac",
+    "school_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/ntu"
+  },
+  {
+    "school_id": "ntu",
+    "school_slug": "ntu",
+    "school_name_vi": "Đại học Quốc Gia Đài Loan",
+    "system_key": "he-thac-si-tien-si",
+    "level": "master",
+    "faculty_vi": "Y học & Sức khỏe cộng đồng",
+    "major_vi": "Y tế công cộng (dạy bằng tiếng Anh)",
+    "major_en": "Master of Public Health",
+    "instruction_lang": ["en"],
+    "region": "mien-bac",
+    "city": "dai-bac",
+    "school_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/ntu"
+  }
+]

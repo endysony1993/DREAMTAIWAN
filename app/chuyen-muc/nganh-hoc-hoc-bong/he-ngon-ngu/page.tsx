@@ -112,9 +112,6 @@ function LanguageSchoolCard({ school }: { school: LanguageSchool }) {
             <li>
               <span className="font-semibold">Thành phố:</span> {getCityLabel(school.city)}
             </li>
-            <li>
-              <span className="font-semibold">Kỳ học:</span> Tháng {school.intakes.join(' / ')}
-            </li>
           </ul>
         </div>
 
