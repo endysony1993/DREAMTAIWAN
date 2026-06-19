@@ -5,3 +5,17 @@ body {
   color: #1A1A1A;
   font-family: 'Inter', 'Noto Sans TC', 'Noto Sans SC', 'Noto Sans', sans-serif;
 }
+
+.animate-marquee-right {
+  animation: marquee-right 60s linear infinite;
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}

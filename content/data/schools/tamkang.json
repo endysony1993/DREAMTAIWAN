@@ -1,0 +1,191 @@
+{
+  "school": {
+    "id": "tamkang",
+    "name_vi": "Đại học Tamkang",
+    "name_zh": "淡江大學",
+    "region": "mien-bac",
+    "city": "tan-bac",
+    "address_vi": "No.151, Yingzhuan Rd., Tamsui Dist., New Taipei City, Taiwan",
+    "website": "https://www.tku.edu.tw/",
+    "gallery": [
+      "/NTU.jpg"
+    ],
+    "dorm_gallery": [
+      "/NTU2.jpg"
+    ],
+    "intro_vi": "Đại học Tamkang (Tamkang University) là một trong những trường đại học tư thục nổi tiếng tại miền Bắc Đài Loan, tọa lạc tại khu vực Đạm Thủy với khuôn viên nhìn ra biển. Trường có thế mạnh về kinh tế, quản lý, ngoại ngữ, khoa học xã hội và chương trình quốc tế, thu hút nhiều sinh viên quốc tế mỗi năm.",
+    "map_embed_url": "https://www.google.com/maps?q=Tamkang+University&output=embed"
+  },
+  "systems": {
+    "tong-quan": {
+      "enabled": true,
+      "has_content": false
+    },
+    "he-ngon-ngu": {
+      "enabled": true,
+      "has_content": true,
+      "intakes": ["1", "4", "7", "10"],
+      "tuition_range": "Khoảng 26.000–30.000 TWD/kỳ (tham khảo)",
+      "application_deadlines": [],
+      "requirements": [
+        {
+          "label": "Trình độ học vấn",
+          "value": "Không yêu cầu chứng chỉ tiếng Trung, làm bài kiểm tra xếp lớp khi nhập học."
+        }
+      ],
+      "programs": [
+        {
+          "id": "tamkang-lang",
+          "title_vi": "Chương trình Hoa ngữ Tamkang",
+          "path": "/chuyen-muc/nganh-hoc-hoc-bong/he-ngon-ngu/"
+        }
+      ],
+      "tuition_terms": [
+        { "key": "spring", "label": "Kỳ Xuân (12 tuần)" },
+        { "key": "summer", "label": "Kỳ Hè (12 tuần)" },
+        { "key": "fall", "label": "Kỳ Thu (12 tuần)" },
+        { "key": "winter", "label": "Kỳ Đông (10 tuần)" }
+      ],
+      "tuition_tracks": [
+        {
+          "label": "Học tại trường",
+          "description": "Thứ 2–6, khoảng 3 tiết/ngày (50 phút/tiết)",
+          "fees": {
+            "spring": " 40,000 TWD",
+            "summer": " 40,000 TWD",
+            "fall": " 40,000 TWD",
+            "winter": " 35,000 TWD"
+          }
+        }
+      ]
+    },
+    "he-dai-hoc": {
+      "enabled": true,
+      "has_content": true,
+      "tuition_title_vi": "Bảng học phí hệ Đại học (tham khảo)",
+      "tuition_note_vi": "Mức phí có thể thay đổi theo từng năm học và từng khoa.",
+      "application_rounds": {
+        "headers": [
+          { "key": "round", "label_vi": "Đợt" },
+          { "key": "sep", "label_vi": "Kỳ nhập học Tháng 9" }
+        ],
+        "rows": [
+          {
+            "label_vi": "Đợt 1",
+            "values": {
+              "sep": "Thường từ 10/11 đến 01/01 (tham khảo)"
+            }
+          },
+          {
+            "label_vi": "Đợt 2",
+            "values": {
+              "sep": "Thường từ 02/02 đến 31/03 (tham khảo)"
+            }
+          }
+        ],
+        "notes_vi": [
+          "Thời gian tuyển sinh chính xác thay đổi mỗi năm, cần kiểm tra website Tamkang University."
+        ]
+      },
+      "programs": [],
+      "scholarships": [],
+      "requirements": [
+        {
+          "label": "Trình độ học vấn",
+          "value": "Tốt nghiệp THPT (cấp 3) tại Việt Nam hoặc tương đương. Khuyến nghị GPA từ 7.0/10 trở lên để tăng tính cạnh tranh."
+        },
+        {
+          "label": "Yêu cầu ngoại ngữ",
+          "value": "Chương trình tiếng Trung: khuyến nghị TOCFL Level 2–3 hoặc HSK 4 trở lên.\nChương trình tiếng Anh: IELTS khoảng 5.5–6.0 hoặc TOEFL iBT ~71 (tùy khoa)."
+        }
+      ],
+      "tuition_rows": [
+        {
+          "faculty": "Khoa Khoa học Xã hội & Nhân văn, Ngoại ngữ",
+          "example_majors": "Ngoại ngữ, Quan hệ quốc tế, Truyền thông, Nhật Bản học...",
+          "tuition_per_semester": "Khoảng 45,000 – 52,000 TWD"
+        },
+        {
+          "faculty": "Khoa Kinh tế & Quản lý",
+          "example_majors": "Quản trị kinh doanh, Tài chính, Thương mại quốc tế...",
+          "tuition_per_semester": "Khoảng 48,000 – 55,000 TWD"
+        },
+        {
+          "faculty": "Khoa Khoa học & Kỹ thuật",
+          "example_majors": "Khoa học máy tính, Kỹ thuật, Công nghệ thông tin...",
+          "tuition_per_semester": "Khoảng 50,000 – 58,000 TWD"
+        }
+      ]
+    },
+    "he-thac-si-tien-si": {
+      "enabled": true,
+      "has_content": true,
+      "tuition_title_vi": "Bảng học phí Thạc sĩ & Tiến sĩ (tham khảo)",
+      "tuition_note_vi": "Học phí khác nhau theo từng ngành, thông tin dưới đây chỉ mang tính ước lượng.",
+      "application_rounds": {
+        "headers": [
+          { "key": "round", "label_vi": "Đợt" },
+          { "key": "feb", "label_vi": "Kỳ nhập học Tháng 2" },
+          { "key": "sep", "label_vi": "Kỳ nhập học Tháng 9" }
+        ],
+        "rows": [
+          {
+            "label_vi": "Đợt 1",
+            "values": {
+              "feb": "Thường trong khoảng 09–11/ năm trước",
+              "sep": "Thường trong khoảng 01–03/ năm nhập học"
+            }
+          }
+        ],
+        "notes_vi": [
+          "Tamkang University có nhiều khoa Thạc sĩ & Tiến sĩ; lịch tuyển sinh chi tiết xem trên website chính thức."
+        ]
+      },
+      "programs": [],
+      "scholarships": [
+        {
+          "id": "tamkang-graduate",
+          "benefits_vi": [
+            "Một số suất miễn/giảm học phí cho sinh viên quốc tế",
+            "Có thể kèm trợ cấp sinh hoạt tùy theo khoa và giáo sư hướng dẫn"
+          ],
+          "duration_vi": "Thường tối đa 2 năm cho Thạc sĩ và 4 năm cho Tiến sĩ.",
+          "maintenance_vi": [
+            "Duy trì thành tích học tập và nghiên cứu đạt yêu cầu từng khoa"
+          ],
+          "notes_vi": [
+            "Ứng viên nên chủ động liên hệ giáo sư tiềm năng để trao đổi về đề tài và cơ hội học bổng."
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "label": "Trình độ học vấn",
+          "value": "Thạc sĩ: tốt nghiệp Đại học chính quy; Tiến sĩ: tốt nghiệp Thạc sĩ, có nền tảng nghiên cứu phù hợp với ngành đăng ký."
+        },
+        {
+          "label": "Hồ sơ học thuật",
+          "value": "Bằng cấp, bảng điểm, kế hoạch nghiên cứu/học tập, thư giới thiệu và CV học thuật (tùy yêu cầu từng khoa)."
+        },
+        {
+          "label": "Yêu cầu ngoại ngữ",
+          "value": "Tùy chương trình tiếng Anh hay tiếng Trung; nhìn chung cần chứng chỉ TOCFL hoặc IELTS/TOEFL tương ứng."
+        }
+      ],
+      "tuition_rows": [
+        {
+          "faculty": "Khoa Kinh tế & Quản lý, Khoa học Xã hội",
+          "example_majors": "Quản trị kinh doanh, Tài chính, Quan hệ quốc tế...",
+          "tuition_per_semester": "Khoảng 50,000 – 60,000 TWD"
+        },
+        {
+          "faculty": "Khoa Khoa học & Kỹ thuật",
+          "example_majors": "Khoa học máy tính, Kỹ thuật, Công nghệ thông tin...",
+          "tuition_per_semester": "Khoảng 55,000 – 65,000 TWD"
+        }
+      ]
+    },
+    "he-exchange": { "enabled": false, "has_content": false },
+    "he-khac": { "enabled": false, "has_content": false }
+  }
+}

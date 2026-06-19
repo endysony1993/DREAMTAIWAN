@@ -7,7 +7,7 @@
     "city": "dai-bac",
     "intakes": ["1", "4", "7", "10"],
     "image": "/NTU.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/dai-bac/ntu"
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/dai-hoc-quoc-gia-dai-loan"
   },
   {
     "id": "tamkang-lang",
@@ -17,7 +17,7 @@
     "city": "tan-bac",
     "intakes": ["1", "4", "7", "10"],
     "image": "/images/schools/tamkang/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/tan-bac/tamkang/he-dao-tao/he-ngon-ngu/"
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/tan-bac/tamkang"
   },
   {
     "id": "ntnu-lang",

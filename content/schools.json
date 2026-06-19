@@ -14,5 +14,13 @@
     "type": "公立大學",
     "desc": "台灣頂尖學府，設有多元國際課程。",
     "website": "https://www.ntu.edu.tw/"
+  },
+  {
+    "slug": "tamkang",
+    "name": "淡江大學",
+    "city": "新北 (淡水)",
+    "type": "私立大學",
+    "desc": "Trường tư thục nổi tiếng ở khu vực Đạm Thủy, mạnh về kinh tế, quản lý, ngoại ngữ và chương trình quốc tế.",
+    "website": "https://www.tku.edu.tw/"
   }
 ]

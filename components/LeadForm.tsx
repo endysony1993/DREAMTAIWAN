@@ -54,25 +54,68 @@ export default function LeadForm() {
     <form className="space-y-4" onSubmit={handleSubmit} autoComplete="off">
       <input type="text" name="honey" value={form.honey} onChange={handleChange} className="hidden" tabIndex={-1} autoComplete="off" />
       <div>
-        <label className="block text-sm font-medium text-dt-purple">Họ tên *</label>
-        <input name="name" value={form.name} onChange={handleChange} required className="w-full rounded-lg border border-dt-purple/30 px-3 py-2 mt-1 focus:ring-2 focus:ring-dt-pink outline-none" />
+        <div className="flex items-baseline justify-between gap-2">
+          <label className="block text-sm font-semibold text-dt-purple">Họ tên *</label>
+          <span className="text-[11px] text-neutral-500">Bắt buộc</span>
+        </div>
+        <input
+          name="name"
+          value={form.name}
+          onChange={handleChange}
+          required
+          placeholder="Nguyễn Vân Anh"
+          className="w-full rounded-xl border border-dt-purple/25 bg-white/80 px-3 py-2.5 mt-1 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-dt-pink/60 focus:border-dt-pink/60 transition"
+        />
       </div>
       <div>
-        <label className="block text-sm font-medium text-dt-purple">Số điện thoại *</label>
-        <input name="phone" value={form.phone} onChange={handleChange} required className="w-full rounded-lg border border-dt-purple/30 px-3 py-2 mt-1 focus:ring-2 focus:ring-dt-pink outline-none" />
+        <label className="block text-sm font-semibold text-dt-purple">Số điện thoại *</label>
+        <input
+          name="phone"
+          value={form.phone}
+          onChange={handleChange}
+          required
+          placeholder="Ví dụ: 0901 234 567"
+          className="w-full rounded-xl border border-dt-purple/25 bg-white/80 px-3 py-2.5 mt-1 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-dt-pink/60 focus:border-dt-pink/60 transition"
+        />
       </div>
       <div>
         <label className="block text-sm font-medium text-dt-purple">Email</label>
-        <input name="email" type="email" value={form.email} onChange={handleChange} className="w-full rounded-lg border border-dt-purple/30 px-3 py-2 mt-1 focus:ring-2 focus:ring-dt-pink outline-none" />
+        <input
+          name="email"
+          type="email"
+          value={form.email}
+          onChange={handleChange}
+          placeholder="contact@dreamtaiwan.vn "
+          className="w-full rounded-xl border border-dt-purple/25 bg-white/80 px-3 py-2.5 mt-1 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-dt-pink/60 focus:border-dt-pink/60 transition"
+        />
       </div>
       {/* Mục tiêu field removed per design; keep payload key for now */}
       <div>
         <label className="block text-sm font-medium text-dt-purple">Ghi chú</label>
-        <textarea name="notes" value={form.notes} onChange={handleChange} rows={2} className="w-full rounded-lg border border-dt-purple/30 px-3 py-2 mt-1" />
+        <textarea
+          name="notes"
+          value={form.notes}
+          onChange={handleChange}
+          rows={3}
+          placeholder="Bạn đang ở đâu trong hành trình du học? Mong muốn học hệ gì, ngân sách khoảng bao nhiêu?..."
+          className="w-full rounded-xl border border-dt-purple/25 bg-white/80 px-3 py-2.5 mt-1 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-dt-pink/60 focus:border-dt-pink/60 transition resize-none"
+        />
       </div>
-      {error && <div className="text-red-600 text-sm">{error}</div>}
-      {success && <div className="text-green-600 text-sm">{success}</div>}
-      <button type="submit" disabled={loading} className="w-full py-3 rounded-full bg-gradient-to-r from-dt-purple to-dt-pink text-white font-bold shadow-lg hover:shadow-pink-200 transition-all text-lg border-2 border-dt-purple hover:scale-105 disabled:opacity-60">
+      {error && (
+        <div className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">
+          {error}
+        </div>
+      )}
+      {success && (
+        <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-700">
+          {success}
+        </div>
+      )}
+      <button
+        type="submit"
+        disabled={loading}
+        className="w-full mt-1 py-3 rounded-full bg-gradient-to-r from-dt-purple to-dt-pink text-white font-semibold shadow-lg hover:shadow-pink-200 transition-all text-sm md:text-base border border-dt-purple/60 hover:scale-[1.02] disabled:opacity-60 disabled:hover:scale-100"
+      >
         {loading ? 'Đang gửi...' : 'Gửi'}
       </button>
     </form>

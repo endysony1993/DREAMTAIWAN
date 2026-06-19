@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import CTA from '../../../../../../components/CTA';
 import nckuData from '../../../../../../content/data/schools/ncku.json';
 import ntuData from '../../../../../../content/data/schools/ntu.json';
+import tamkangData from '../../../../../../content/data/schools/tamkang.json';
 
 const SYSTEM_LABELS: Record<string, string> = {
   'he-ngon-ngu': 'Hệ Ngôn ngữ',
@@ -21,6 +22,11 @@ type PageProps = {
     thanhPho: string;
     school: string;
   };
+};
+
+// Map pretty Vietnamese slugs to internal dataset keys
+const SCHOOL_ALIASES: Record<string, keyof typeof SYSTEM_LABELS | string> = {
+  'dai-hoc-quoc-gia-dai-loan': 'ntu',
 };
 
 function getRegionLabel(slug: string): string {
@@ -1351,10 +1357,12 @@ const datasets: Record<string, SchoolData> = {
   ncku: nckuData as SchoolData,
   // ntuData has a slightly different systems shape; cast via unknown to satisfy the SchoolData type.
   ntu: ntuData as unknown as SchoolData,
+  tamkang: tamkangData as unknown as SchoolData,
 };
 
 export default function SchoolPage({ params }: PageProps) {
-  const data = datasets[params.school];
+  const resolvedKey = (SCHOOL_ALIASES[params.school] ?? params.school) as keyof typeof datasets;
+  const data = datasets[resolvedKey as string];
 
   if (!data) {
     return (
@@ -1626,8 +1634,11 @@ export default function SchoolPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* Back to search page - just below dorm section */}
-        <section className="mb-8">
+        {/* Footer CTA reuse */}
+        <CTA />
+
+        {/* Back to search page - moved to very end of page */}
+        <section className="mb-8 mt-8">
           <div className="flex flex-wrap justify-center gap-4">
             {languagePrograms.length > 0 ? (
               languagePrograms.map((program: any) => (
@@ -1649,9 +1660,6 @@ export default function SchoolPage({ params }: PageProps) {
             )}
           </div>
         </section>
-
-        {/* Footer CTA reuse */}
-        <CTA />
       </div>
     </div>
   );
