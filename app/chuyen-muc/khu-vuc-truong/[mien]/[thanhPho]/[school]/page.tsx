@@ -1386,8 +1386,6 @@ export default function SchoolPage({ params }: PageProps) {
 
   const activeSystemData = systems[activeSystem as keyof typeof systems] as any;
 
-  const languagePrograms = (systems as any)['he-ngon-ngu']?.programs ?? [];
-
   const fullTitle = `${school.name_zh} ${school.name_vi}`;
 
   // Auto-advance gallery every 5 seconds
@@ -1637,27 +1635,15 @@ export default function SchoolPage({ params }: PageProps) {
         {/* Footer CTA reuse */}
         <CTA />
 
-        {/* Back to search page - moved to very end of page */}
+        {/* Back to search page */}
         <section className="mb-8 mt-8">
           <div className="flex flex-wrap justify-center gap-4">
-            {languagePrograms.length > 0 ? (
-              languagePrograms.map((program: any) => (
-                <Link
-                  key={program.id}
-                  href={program.path}
-                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-gradient-to-r from-dt-purple to-dt-pink text-sm font-semibold text-white shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
-                >
-                  Quay lại trang tìm kiếm
-                </Link>
-              ))
-            ) : (
-              <Link
-                href="/taiwan-schools"
-                className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-gradient-to-r from-dt-purple to-dt-pink text-sm font-semibold text-white shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
-              >
-                Quay lại trang tìm kiếm
-              </Link>
-            )}
+            <Link
+              href="/taiwan-schools"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-gradient-to-r from-dt-purple to-dt-pink text-sm font-semibold text-white shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
+            >
+              Quay lại trang tìm kiếm
+            </Link>
           </div>
         </section>
       </div>
