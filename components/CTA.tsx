@@ -9,9 +9,9 @@ const circlePoints = [
 
 export default function CTA() {
   return (
-    <section className="relative mb-12 flex w-full flex-col items-stretch gap-4 overflow-hidden rounded-2xl border border-dt-purple/10 bg-dt-lavender p-5 shadow-xl sm:rounded-3xl sm:p-6 md:gap-6 md:p-10">
-      {/* Decorative background accents */}
-      <div className="pointer-events-none absolute inset-0 opacity-60">
+    <section className="relative mb-12 flex w-full flex-col items-stretch gap-4 rounded-2xl border border-dt-purple/10 bg-dt-lavender p-5 shadow-xl sm:rounded-3xl sm:p-6 md:gap-6 md:p-10">
+      {/* Decorative background accents — overflow-hidden lives here, not on the section */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl opacity-60 sm:rounded-3xl">
         <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-gradient-to-br from-dt-purple/20 to-dt-pink/10 blur-2xl" />
         <div className="absolute -right-10 bottom-0 h-44 w-44 rounded-full bg-gradient-to-tl from-dt-pink/25 to-dt-purple/10 blur-2xl" />
       </div>
@@ -21,10 +21,7 @@ export default function CTA() {
         <span className="inline-flex items-center rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-dt-purple shadow-sm border border-dt-purple/10">
           Tư vấn miễn phí 1:1
         </span>
-        <h2
-          className="font-bold text-dt-purple leading-snug tracking-tight"
-          style={{ whiteSpace: 'nowrap', fontSize: 'clamp(1rem, 4.5vw, 1.875rem)' }}
-        >
+        <h2 className="whitespace-nowrap text-base sm:text-xl md:text-2xl lg:text-3xl font-bold text-dt-purple leading-snug tracking-tight">
           Dream Taiwan - Giấc mơ Đài Loan
         </h2>
       </div>
