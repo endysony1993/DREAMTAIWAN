@@ -7,7 +7,7 @@ body {
 }
 
 .animate-marquee-right {
-  animation: marquee-right 60s linear infinite;
+  animation: marquee-right 90s linear infinite;
 }
 
 @keyframes marquee-right {
@@ -17,5 +17,46 @@ body {
 
   to {
     transform: translateX(0);
+  }
+}
+
+@keyframes dt-connector-h {
+  0% {
+    left: 0%;
+  }
+
+  50% {
+    left: 100%;
+  }
+
+  100% {
+    left: 0%;
+  }
+}
+
+@keyframes dt-connector-v {
+  0% {
+    top: 0%;
+  }
+
+  50% {
+    top: 100%;
+  }
+
+  100% {
+    top: 0%;
+  }
+}
+
+@keyframes dt-circle-glow {
+  0%,
+  100% {
+    border-color: rgba(107, 47, 184, 0.55);
+    box-shadow: 0 8px 20px rgba(107, 47, 184, 0.16);
+  }
+
+  50% {
+    border-color: rgba(107, 47, 184, 0.95);
+    box-shadow: 0 0 0 6px rgba(107, 47, 184, 0.12), 0 12px 28px rgba(107, 47, 184, 0.28);
   }
 }

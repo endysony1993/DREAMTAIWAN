@@ -1,19 +1,25 @@
-{
+﻿{
   "school": {
     "id": "tamkang",
-    "name_vi": "Đại học Tamkang",
+    "name_vi": "Đại học Đạm Giang",
     "name_zh": "淡江大學",
     "region": "mien-bac",
     "city": "tan-bac",
     "address_vi": "No.151, Yingzhuan Rd., Tamsui Dist., New Taipei City, Taiwan",
     "website": "https://www.tku.edu.tw/",
     "gallery": [
-      "/NTU.jpg"
+      "/schools/tamkang/tamkang-1.jpg",
+      "/schools/tamkang/tamkang-2.jpg",
+      "/schools/tamkang/tamkang-3.jpg",
+      "/schools/tamkang/tamkang-4.jpg"
     ],
     "dorm_gallery": [
-      "/NTU2.jpg"
+      "/schools/tamkang/tamkang-1.jpg",
+      "/schools/tamkang/tamkang-2.jpg",
+      "/schools/tamkang/tamkang-3.jpg",
+      "/schools/tamkang/tamkang-4.jpg"
     ],
-    "intro_vi": "Đại học Tamkang (Tamkang University) là một trong những trường đại học tư thục nổi tiếng tại miền Bắc Đài Loan, tọa lạc tại khu vực Đạm Thủy với khuôn viên nhìn ra biển. Trường có thế mạnh về kinh tế, quản lý, ngoại ngữ, khoa học xã hội và chương trình quốc tế, thu hút nhiều sinh viên quốc tế mỗi năm.",
+    "intro_vi": "Đại học Đạm Giang (Tamkang University) là một trong những trường đại học tư thục nổi tiếng tại miền Bắc Đài Loan, tọa lạc tại khu vực Đạm Thủy với khuôn viên nhìn ra biển. Trường có thế mạnh về kinh tế, quản lý, ngoại ngữ, khoa học xã hội và chương trình quốc tế, thu hút nhiều sinh viên quốc tế mỗi năm.",
     "map_embed_url": "https://www.google.com/maps?q=Tamkang+University&output=embed"
   },
   "systems": {
@@ -37,7 +43,7 @@
         {
           "id": "tamkang-lang",
           "title_vi": "Chương trình Hoa ngữ Tamkang",
-          "path": "/chuyen-muc/nganh-hoc-hoc-bong/he-ngon-ngu/"
+          "path": "/chuyen-muc/danh-sach-truong"
         }
       ],
       "tuition_terms": [

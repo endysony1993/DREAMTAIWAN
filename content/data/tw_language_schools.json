@@ -1,23 +1,51 @@
-[
+﻿[
   {
     "id": "ntu-lang",
     "name_vi": "國立臺灣大學\nĐại học Quốc Gia Đài Loan",
     "slug": "ntu-hoa-ngu",
     "region": "mien-bac",
     "city": "dai-bac",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/NTU.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/dai-hoc-quoc-gia-dai-loan"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/ntu/NTU.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/dai-hoc-quoc-gia-dai-loan",
+    "intro_vi": "國立臺灣大學\nĐại học Quốc Gia Đài Loan là một trường đại học tại Đài Bắc, Miền Bắc. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.ntu.edu.tw/",
+    "address_vi": "Đài Bắc, Miền Bắc, Đài Loan",
+    "gallery": [
+      "/schools/ntu/NTU.jpg",
+      "/schools/ntu/NTU2.jpg",
+      "/schools/ntu/NTU3.jpg",
+      "/schools/ntu/NTU4.jpg"
+    ]
   },
   {
     "id": "tamkang-lang",
-    "name_vi": "淡江大學\nĐại học Tamkang",
+    "name_vi": "淡江大學\nĐại học Đạm Giang",
     "slug": "tamkang-hoa-ngu",
     "region": "mien-bac",
     "city": "tan-bac",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/tamkang/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/tan-bac/tamkang"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/tamkang/tamkang-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/tan-bac/dai-hoc-dam-giang",
+    "intro_vi": "淡江大學\nĐại học Đạm Giang là một trường đại học tại Tân Bắc, Miền Bắc. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.tku.edu.tw/",
+    "address_vi": "Tân Bắc, Miền Bắc, Đài Loan",
+    "gallery": [
+      "/schools/tamkang/tamkang-1.jpg",
+      "/schools/tamkang/tamkang-2.jpg",
+      "/schools/tamkang/tamkang-3.jpg",
+      "/schools/tamkang/tamkang-4.jpg"
+    ]
   },
   {
     "id": "ntnu-lang",
@@ -25,9 +53,23 @@
     "slug": "ntnu-hoa-ngu",
     "region": "mien-bac",
     "city": "dai-bac",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/ntnu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/ntnu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/ntnu/ntnu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/dai-hoc-su-pham-quoc-lap-dai-loan",
+    "intro_vi": "國立臺灣師範大學\nĐại học Sư phạm Quốc lập Đài Loan là một trường đại học tại Đài Bắc, Miền Bắc. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.ntnu.edu.tw/",
+    "address_vi": "Đài Bắc, Miền Bắc, Đài Loan",
+    "gallery": [
+      "/schools/ntnu/ntnu-1.jpg",
+      "/schools/ntnu/ntnu-2.jpg",
+      "/schools/ntnu/ntnu-3.jpg",
+      "/schools/ntnu/ntnu-4.jpg"
+    ]
   },
   {
     "id": "ntue-lang",
@@ -35,9 +77,23 @@
     "slug": "ntue-hoa-ngu",
     "region": "mien-bac",
     "city": "dai-bac",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/ntue/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/ntue/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/ntue/ntue-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/dai-hoc-giao-duc-quoc-lap-dai-bac",
+    "intro_vi": "國立臺北教育大學\nĐại học Giáo dục Quốc lập Đài Bắc là một trường đại học tại Đài Bắc, Miền Bắc. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.ntue.edu.tw/",
+    "address_vi": "Đài Bắc, Miền Bắc, Đài Loan",
+    "gallery": [
+      "/schools/ntue/ntue-1.jpg",
+      "/schools/ntue/ntue-2.jpg",
+      "/schools/ntue/ntue-3.jpg",
+      "/schools/ntue/ntue-4.jpg"
+    ]
   },
   {
     "id": "ntust-lang",
@@ -45,9 +101,23 @@
     "slug": "ntust-hoa-ngu",
     "region": "mien-bac",
     "city": "dai-bac",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/ntust/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/ntust/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/ntust/ntust-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/dai-hoc-khoa-hoc-ky-thuat-dai-bac",
+    "intro_vi": "國立臺北科技大學\nĐại học Khoa học Kỹ thuật Đài Bắc là một trường đại học tại Đài Bắc, Miền Bắc. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.ntust.edu.tw/",
+    "address_vi": "Đài Bắc, Miền Bắc, Đài Loan",
+    "gallery": [
+      "/schools/ntust/ntust-1.jpg",
+      "/schools/ntust/ntust-2.jpg",
+      "/schools/ntust/ntust-3.jpg",
+      "/schools/ntust/ntust-4.jpg"
+    ]
   },
   {
     "id": "pccu-lang",
@@ -55,9 +125,23 @@
     "slug": "pccu-hoa-ngu",
     "region": "mien-bac",
     "city": "dai-bac",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/pccu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/pccu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/pccu/pccu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/dai-hoc-van-hoa-trung-quoc",
+    "intro_vi": "中國文化大學\nĐại học Văn hóa Trung Quốc là một trường đại học tại Đài Bắc, Miền Bắc. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.pccu.edu.tw/",
+    "address_vi": "Đài Bắc, Miền Bắc, Đài Loan",
+    "gallery": [
+      "/schools/pccu/pccu-1.jpg",
+      "/schools/pccu/pccu-2.jpg",
+      "/schools/pccu/pccu-3.jpg",
+      "/schools/pccu/pccu-4.jpg"
+    ]
   },
   {
     "id": "mcu-lang",
@@ -65,9 +149,23 @@
     "slug": "mcu-hoa-ngu",
     "region": "mien-bac",
     "city": "tan-bac",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/mcu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/tan-bac/mcu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/mcu/mcu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/tan-bac/dai-hoc-minh-truyen",
+    "intro_vi": "銘傳大學\nĐại học Minh Truyền là một trường đại học tại Tân Bắc, Miền Bắc. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.mcu.edu.tw/",
+    "address_vi": "Tân Bắc, Miền Bắc, Đài Loan",
+    "gallery": [
+      "/schools/mcu/mcu-1.jpg",
+      "/schools/mcu/mcu-2.jpg",
+      "/schools/mcu/mcu-3.jpg",
+      "/schools/mcu/mcu-4.jpg"
+    ]
   },
   {
     "id": "fju-lang",
@@ -75,9 +173,23 @@
     "slug": "fju-hoa-ngu",
     "region": "mien-bac",
     "city": "tan-bac",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/fju/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/tan-bac/fju/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/fju/fju-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/tan-bac/dai-hoc-phu-nhan",
+    "intro_vi": "輔仁大學\nĐại học Phụ Nhân là một trường đại học tại Tân Bắc, Miền Bắc. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.fju.edu.tw/",
+    "address_vi": "Tân Bắc, Miền Bắc, Đài Loan",
+    "gallery": [
+      "/schools/fju/fju-1.jpg",
+      "/schools/fju/fju-2.jpg",
+      "/schools/fju/fju-3.jpg",
+      "/schools/fju/fju-4.jpg"
+    ]
   },
   {
     "id": "nccu-lang",
@@ -85,9 +197,23 @@
     "slug": "nccu-hoa-ngu",
     "region": "mien-bac",
     "city": "dai-bac",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/nccu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/nccu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/nccu/nccu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/dai-hoc-quoc-lap-chinh-tri",
+    "intro_vi": "國立政治大學\nĐại học Quốc lập Chính trị là một trường đại học tại Đài Bắc, Miền Bắc. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.nccu.edu.tw/",
+    "address_vi": "Đài Bắc, Miền Bắc, Đài Loan",
+    "gallery": [
+      "/schools/nccu/nccu-1.jpg",
+      "/schools/nccu/nccu-2.jpg",
+      "/schools/nccu/nccu-3.jpg",
+      "/schools/nccu/nccu-4.jpg"
+    ]
   },
   {
     "id": "chuanghua-tech-lang",
@@ -95,9 +221,23 @@
     "slug": "chuanghua-tech-hoa-ngu",
     "region": "mien-bac",
     "city": "dai-bac",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/chuanghua-tech/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/chuanghua-tech/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/chuanghua-tech/chuanghua-tech-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/dai-hoc-khoa-hoc-ky-thuat-trung-hoa",
+    "intro_vi": "中華科技大學\nĐại học Khoa học Kỹ thuật Trung Hoa là một trường đại học tại Đài Bắc, Miền Bắc. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.cust.edu.tw/",
+    "address_vi": "Đài Bắc, Miền Bắc, Đài Loan",
+    "gallery": [
+      "/schools/chuanghua-tech/chuanghua-tech-1.jpg",
+      "/schools/chuanghua-tech/chuanghua-tech-2.jpg",
+      "/schools/chuanghua-tech/chuanghua-tech-3.jpg",
+      "/schools/chuanghua-tech/chuanghua-tech-4.jpg"
+    ]
   },
   {
     "id": "scu-lang",
@@ -105,9 +245,23 @@
     "slug": "scu-hoa-ngu",
     "region": "mien-bac",
     "city": "dai-bac",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/scu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/scu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/scu/scu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/dai-hoc-dong-ngo",
+    "intro_vi": "東吳大學\nĐại học Đông Ngô là một trường đại học tại Đài Bắc, Miền Bắc. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.scu.edu.tw/",
+    "address_vi": "Đài Bắc, Miền Bắc, Đài Loan",
+    "gallery": [
+      "/schools/scu/scu-1.jpg",
+      "/schools/scu/scu-2.jpg",
+      "/schools/scu/scu-3.jpg",
+      "/schools/scu/scu-4.jpg"
+    ]
   },
   {
     "id": "shu-lang",
@@ -115,9 +269,23 @@
     "slug": "shu-hoa-ngu",
     "region": "mien-bac",
     "city": "dai-bac",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/shu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/shu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/shu/shu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-bac/dai-bac/dai-hoc-thuc-tien",
+    "intro_vi": "實踐大學\nĐại học Thực Tiễn là một trường đại học tại Đài Bắc, Miền Bắc. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.shu.edu.tw/",
+    "address_vi": "Đài Bắc, Miền Bắc, Đài Loan",
+    "gallery": [
+      "/schools/shu/shu-1.jpg",
+      "/schools/shu/shu-2.jpg",
+      "/schools/shu/shu-3.jpg",
+      "/schools/shu/shu-4.jpg"
+    ]
   },
   {
     "id": "nchu-lang",
@@ -125,9 +293,23 @@
     "slug": "nchu-hoa-ngu",
     "region": "mien-trung",
     "city": "dai-trung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/nchu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/nchu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/nchu/nchu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/dai-hoc-quoc-lap-trung-hung",
+    "intro_vi": "國立中興大學\nĐại học Quốc lập Trung Hưng là một trường đại học tại Đài Trung, Miền Trung. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.nchu.edu.tw/",
+    "address_vi": "Đài Trung, Miền Trung, Đài Loan",
+    "gallery": [
+      "/schools/nchu/nchu-1.jpg",
+      "/schools/nchu/nchu-2.jpg",
+      "/schools/nchu/nchu-3.jpg",
+      "/schools/nchu/nchu-4.jpg"
+    ]
   },
   {
     "id": "ntcu-lang",
@@ -135,9 +317,23 @@
     "slug": "ntcu-hoa-ngu",
     "region": "mien-trung",
     "city": "dai-trung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/ntcu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/ntcu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/ntcu/ntcu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/dai-hoc-giao-duc-quoc-lap-dai-trung",
+    "intro_vi": "國立臺中教育大學\nĐại học Giáo dục Quốc lập Đài Trung là một trường đại học tại Đài Trung, Miền Trung. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.ntcu.edu.tw/",
+    "address_vi": "Đài Trung, Miền Trung, Đài Loan",
+    "gallery": [
+      "/schools/ntcu/ntcu-1.jpg",
+      "/schools/ntcu/ntcu-2.jpg",
+      "/schools/ntcu/ntcu-3.jpg",
+      "/schools/ntcu/ntcu-4.jpg"
+    ]
   },
   {
     "id": "ncut-lang",
@@ -145,9 +341,23 @@
     "slug": "ncut-hoa-ngu",
     "region": "mien-trung",
     "city": "dai-trung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/ncut/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/ncut/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/ncut/ncut-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/dai-hoc-cong-nghe-quoc-lap-can-ich",
+    "intro_vi": "國立勤益科技大學\nĐại học Công nghệ Quốc lập Cần Ích là một trường đại học tại Đài Trung, Miền Trung. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.ncut.edu.tw/",
+    "address_vi": "Đài Trung, Miền Trung, Đài Loan",
+    "gallery": [
+      "/schools/ncut/ncut-1.jpg",
+      "/schools/ncut/ncut-2.jpg",
+      "/schools/ncut/ncut-3.jpg",
+      "/schools/ncut/ncut-4.jpg"
+    ]
   },
   {
     "id": "fcu-lang",
@@ -155,9 +365,23 @@
     "slug": "fcu-hoa-ngu",
     "region": "mien-trung",
     "city": "dai-trung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/fcu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/fcu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/fcu/fcu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/dai-hoc-phung-giap",
+    "intro_vi": "逢甲大學\nĐại học Phùng Giáp là một trường đại học tại Đài Trung, Miền Trung. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.fcu.edu.tw/",
+    "address_vi": "Đài Trung, Miền Trung, Đài Loan",
+    "gallery": [
+      "/schools/fcu/fcu-1.jpg",
+      "/schools/fcu/fcu-2.jpg",
+      "/schools/fcu/fcu-3.webp",
+      "/schools/fcu/fcu-4.jpg"
+    ]
   },
   {
     "id": "pu-lang",
@@ -165,9 +389,23 @@
     "slug": "pu-hoa-ngu",
     "region": "mien-trung",
     "city": "dai-trung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/pu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/pu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/pu/pu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/dai-hoc-tinh-nghi",
+    "intro_vi": "靜宜大學\nĐại học Tịnh Nghi là một trường đại học tại Đài Trung, Miền Trung. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.pu.edu.tw/",
+    "address_vi": "Đài Trung, Miền Trung, Đài Loan",
+    "gallery": [
+      "/schools/pu/pu-1.jpg",
+      "/schools/pu/pu-2.jpg",
+      "/schools/pu/pu-3.jpg",
+      "/schools/pu/pu-4.jpg"
+    ]
   },
   {
     "id": "thu-lang",
@@ -175,9 +413,23 @@
     "slug": "thu-hoa-ngu",
     "region": "mien-trung",
     "city": "dai-trung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/thu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/thu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/thu/thu-1.png",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/dai-hoc-dong-hai",
+    "intro_vi": "東海大學\nĐại học Đông Hải là một trường đại học tại Đài Trung, Miền Trung. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.thu.edu.tw/",
+    "address_vi": "Đài Trung, Miền Trung, Đài Loan",
+    "gallery": [
+      "/schools/thu/thu-1.png",
+      "/schools/thu/thu-2.jpg",
+      "/schools/thu/thu-3.jpg",
+      "/schools/thu/thu-4.jpg"
+    ]
   },
   {
     "id": "cyut-lang",
@@ -185,9 +437,23 @@
     "slug": "cyut-hoa-ngu",
     "region": "mien-trung",
     "city": "dai-trung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/cyut/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/cyut/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/cyut/cyut-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/dai-hoc-cong-nghe-trieu-duong",
+    "intro_vi": "朝陽科技大學\nĐại học Công nghệ Triều Dương là một trường đại học tại Đài Trung, Miền Trung. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.cyut.edu.tw/",
+    "address_vi": "Đài Trung, Miền Trung, Đài Loan",
+    "gallery": [
+      "/schools/cyut/cyut-1.jpg",
+      "/schools/cyut/cyut-2.jpg",
+      "/schools/cyut/cyut-3.jpg",
+      "/schools/cyut/cyut-4.jpg"
+    ]
   },
   {
     "id": "hungkuang-lang",
@@ -195,9 +461,23 @@
     "slug": "hungkuang-hoa-ngu",
     "region": "mien-trung",
     "city": "dai-trung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/hungkuang/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/hungkuang/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/hungkuang/hungkuang-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/dai-hoc-khoa-hoc-ky-thuat-hoang-quang",
+    "intro_vi": "弘光科技大學\nĐại học Khoa học Kỹ thuật Hoằng Quang là một trường đại học tại Đài Trung, Miền Trung. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.hk.edu.tw/",
+    "address_vi": "Đài Trung, Miền Trung, Đài Loan",
+    "gallery": [
+      "/schools/hungkuang/hungkuang-1.jpg",
+      "/schools/hungkuang/hungkuang-2.jpg",
+      "/schools/hungkuang/hungkuang-3.jpg",
+      "/schools/hungkuang/hungkuang-4.jpg"
+    ]
   },
   {
     "id": "au-lang",
@@ -205,9 +485,23 @@
     "slug": "au-hoa-ngu",
     "region": "mien-trung",
     "city": "dai-trung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/au/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/au/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/au/au-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/dai-hoc-a-chau",
+    "intro_vi": "亞洲大學\nĐại học Á Châu là một trường đại học tại Đài Trung, Miền Trung. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.asia.edu.tw/",
+    "address_vi": "Đài Trung, Miền Trung, Đài Loan",
+    "gallery": [
+      "/schools/au/au-1.jpg",
+      "/schools/au/au-2.jpg",
+      "/schools/au/au-3.jpg",
+      "/schools/au/au-4.jpg"
+    ]
   },
   {
     "id": "ctust-lang",
@@ -215,9 +509,23 @@
     "slug": "ctust-hoa-ngu",
     "region": "mien-trung",
     "city": "dai-trung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/ctust/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/ctust/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/ctust/ctust-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-trung/dai-trung/dai-hoc-khoa-hoc-cong-nghe-trung-dai",
+    "intro_vi": "中臺科技大學\nĐại học Khoa học Công nghệ Trung Đài là một trường đại học tại Đài Trung, Miền Trung. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.ctust.edu.tw/",
+    "address_vi": "Đài Trung, Miền Trung, Đài Loan",
+    "gallery": [
+      "/schools/ctust/ctust-1.jpg",
+      "/schools/ctust/ctust-2.jpg",
+      "/schools/ctust/ctust-3.jpg",
+      "/schools/ctust/ctust-4.jpg"
+    ]
   },
   {
     "id": "nknu-lang",
@@ -225,9 +533,23 @@
     "slug": "nknu-hoa-ngu",
     "region": "mien-nam",
     "city": "cao-hung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/nknu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/nknu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/nknu/nknu-1.png",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/dai-hoc-su-pham-quoc-lap-cao-hung",
+    "intro_vi": "國立高雄師範大學\nĐại học Sư phạm Quốc lập Cao Hùng là một trường đại học tại Cao Hùng, Miền Nam. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.nknu.edu.tw/",
+    "address_vi": "Cao Hùng, Miền Nam, Đài Loan",
+    "gallery": [
+      "/schools/nknu/nknu-1.png",
+      "/schools/nknu/nknu-2.jpg",
+      "/schools/nknu/nknu-3.jpg",
+      "/schools/nknu/nknu-4.jpg"
+    ]
   },
   {
     "id": "nsysu-lang",
@@ -235,9 +557,23 @@
     "slug": "nsysu-hoa-ngu",
     "region": "mien-nam",
     "city": "cao-hung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/nsysu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/nsysu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/nsysu/nsysu-4.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/dai-hoc-quoc-lap-trung-son",
+    "intro_vi": "國立中山大學\nĐại học Quốc lập Trung Sơn là một trường đại học tại Cao Hùng, Miền Nam. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.nsysu.edu.tw/",
+    "address_vi": "Cao Hùng, Miền Nam, Đài Loan",
+    "gallery": [
+      "/schools/nsysu/nsysu-4.jpg",
+      "/schools/nsysu/nsysu-2.jpg",
+      "/schools/nsysu/nsysu-3.png",
+      "/schools/nsysu/nsysu-1.jpg"
+    ]
   },
   {
     "id": "nuk-lang",
@@ -245,9 +581,23 @@
     "slug": "nuk-hoa-ngu",
     "region": "mien-nam",
     "city": "cao-hung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/nuk/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/nuk/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/nuk/nuk-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/dai-hoc-quoc-lap-cao-hung",
+    "intro_vi": "國立高雄大學\nĐại học Quốc lập Cao Hùng là một trường đại học tại Cao Hùng, Miền Nam. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.nuk.edu.tw/",
+    "address_vi": "Cao Hùng, Miền Nam, Đài Loan",
+    "gallery": [
+      "/schools/nuk/nuk-1.jpg",
+      "/schools/nuk/nuk-2.jpg",
+      "/schools/nuk/nuk-3.jpg",
+      "/schools/nuk/nuk-4.jpg"
+    ]
   },
   {
     "id": "wzu-lang",
@@ -255,9 +605,23 @@
     "slug": "wzu-hoa-ngu",
     "region": "mien-nam",
     "city": "cao-hung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/wzu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/wzu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/wzu/wzu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/dai-hoc-ngoai-ngu-van-tao",
+    "intro_vi": "文藻外語大學\nĐại học Ngoại ngữ Văn Tảo là một trường đại học tại Cao Hùng, Miền Nam. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.wzu.edu.tw/",
+    "address_vi": "Cao Hùng, Miền Nam, Đài Loan",
+    "gallery": [
+      "/schools/wzu/wzu-1.jpg",
+      "/schools/wzu/wzu-2.jpg",
+      "/schools/wzu/wzu-3.png",
+      "/schools/wzu/wzu-4.jpg"
+    ]
   },
   {
     "id": "isu-lang",
@@ -265,9 +629,23 @@
     "slug": "isu-hoa-ngu",
     "region": "mien-nam",
     "city": "cao-hung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/isu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/isu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/isu/isu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/dai-hoc-nghia-thu",
+    "intro_vi": "義守大學\nĐại học Nghĩa Thủ là một trường đại học tại Cao Hùng, Miền Nam. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.isu.edu.tw/",
+    "address_vi": "Cao Hùng, Miền Nam, Đài Loan",
+    "gallery": [
+      "/schools/isu/isu-1.jpg",
+      "/schools/isu/isu-2.jpg",
+      "/schools/isu/isu-3.jpg",
+      "/schools/isu/isu-4.jpg"
+    ]
   },
   {
     "id": "kyu-lang",
@@ -275,9 +653,23 @@
     "slug": "kyu-hoa-ngu",
     "region": "mien-nam",
     "city": "cao-hung",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/kyu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/kyu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/kyu/kyu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/cao-hung/dai-hoc-khoa-hoc-ky-thuat-cao-uyen",
+    "intro_vi": "高苑科技大學\nĐại học Khoa học Kỹ thuật Cao Uyển là một trường đại học tại Cao Hùng, Miền Nam. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.kyu.edu.tw/",
+    "address_vi": "Cao Hùng, Miền Nam, Đài Loan",
+    "gallery": [
+      "/schools/kyu/kyu-1.jpg",
+      "/schools/kyu/kyu-2.jpg",
+      "/schools/kyu/kyu-3.jpg",
+      "/schools/kyu/kyu-4.jpg"
+    ]
   },
   {
     "id": "ncku-lang",
@@ -285,9 +677,23 @@
     "slug": "ncku-hoa-ngu",
     "region": "mien-nam",
     "city": "dai-nam",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/ncku/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/dai-nam/ncku/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/ncku/ncku-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/dai-nam/dai-hoc-quoc-lap-thanh-cong",
+    "intro_vi": "國立成功大學\nĐại học Quốc lập Thành Công là một trường đại học tại Đài Nam, Miền Nam. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.ncku.edu.tw/",
+    "address_vi": "Đài Nam, Miền Nam, Đài Loan",
+    "gallery": [
+      "/schools/ncku/ncku-1.jpg",
+      "/schools/ncku/ncku-2.jpg",
+      "/schools/ncku/ncku-3.jpg",
+      "/schools/ncku/ncku-4.jpg"
+    ]
   },
   {
     "id": "stust-lang",
@@ -295,9 +701,23 @@
     "slug": "stust-hoa-ngu",
     "region": "mien-nam",
     "city": "dai-nam",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/stust/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/dai-nam/stust/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/stust/stust-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/dai-nam/dai-hoc-khoa-hoc-ky-thuat-nam-dai",
+    "intro_vi": "南臺科技大學\nĐại học Khoa học Kỹ thuật Nam Đài là một trường đại học tại Đài Nam, Miền Nam. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.stust.edu.tw/",
+    "address_vi": "Đài Nam, Miền Nam, Đài Loan",
+    "gallery": [
+      "/schools/stust/stust-1.jpg",
+      "/schools/stust/stust-2.jpg",
+      "/schools/stust/stust-3.jpg",
+      "/schools/stust/stust-4.jpg"
+    ]
   },
   {
     "id": "ksu-lang",
@@ -305,9 +725,23 @@
     "slug": "ksu-hoa-ngu",
     "region": "mien-nam",
     "city": "dai-nam",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/ksu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/dai-nam/ksu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/ksu/ksu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/dai-nam/dai-hoc-khoa-hoc-ky-thuat-con-son",
+    "intro_vi": "崑山科技大學\nĐại học Khoa học Kỹ thuật Côn Sơn là một trường đại học tại Đài Nam, Miền Nam. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.ksu.edu.tw/",
+    "address_vi": "Đài Nam, Miền Nam, Đài Loan",
+    "gallery": [
+      "/schools/ksu/ksu-1.jpg",
+      "/schools/ksu/ksu-2.jpg",
+      "/schools/ksu/ksu-3.jpg",
+      "/schools/ksu/ksu-4.jpg"
+    ]
   },
   {
     "id": "nptu-lang",
@@ -315,9 +749,23 @@
     "slug": "nptu-hoa-ngu",
     "region": "mien-nam",
     "city": "binh-dong",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/nptu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/binh-dong/nptu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/nptu/nptu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/binh-dong/dai-hoc-quoc-lap-binh-dong",
+    "intro_vi": "國立屏東大學\nĐại học Quốc lập Bình Đông là một trường đại học tại Bình Đông, Miền Nam. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.nptu.edu.tw/",
+    "address_vi": "Bình Đông, Miền Nam, Đài Loan",
+    "gallery": [
+      "/schools/nptu/nptu-1.jpg",
+      "/schools/nptu/nptu-2.jpg",
+      "/schools/nptu/nptu-3.jpg",
+      "/schools/nptu/nptu-4.jpg"
+    ]
   },
   {
     "id": "npust-lang",
@@ -325,9 +773,23 @@
     "slug": "npust-hoa-ngu",
     "region": "mien-nam",
     "city": "binh-dong",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/npust/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/binh-dong/npust/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/npust/npust-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-nam/binh-dong/dai-hoc-khoa-hoc-ky-thuat-quoc-lap-binh-dong",
+    "intro_vi": "國立屏東科技大學\nĐại học Khoa học Kỹ thuật Quốc lập Bình Đông là một trường đại học tại Bình Đông, Miền Nam. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.npust.edu.tw/",
+    "address_vi": "Bình Đông, Miền Nam, Đài Loan",
+    "gallery": [
+      "/schools/npust/npust-1.jpg",
+      "/schools/npust/npust-2.jpg",
+      "/schools/npust/npust-3.jpg",
+      "/schools/npust/npust-4.jpg"
+    ]
   },
   {
     "id": "tcu-lang",
@@ -335,8 +797,22 @@
     "slug": "tcu-hoa-ngu",
     "region": "mien-dong",
     "city": "hoa-lien",
-    "intakes": ["1", "4", "7", "10"],
-    "image": "/images/schools/tcu/lang.jpg",
-    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-dong/hoa-lien/tcu/he-dao-tao/he-ngon-ngu/"
+    "intakes": [
+      "1",
+      "4",
+      "7",
+      "10"
+    ],
+    "image": "/schools/tcu/tcu-1.jpg",
+    "detail_path": "/chuyen-muc/khu-vuc-truong/mien-dong/hoa-lien/dai-hoc-tu-te",
+    "intro_vi": "慈濟大學\nĐại học Từ Tế là một trường đại học tại Hoa Liên, Miền Đông. Trường phù hợp cho sinh viên muốn học tập trong môi trường Đài Loan và đang được cập nhật thêm thông tin chi tiết về chương trình, học phí và kỳ nhập học.",
+    "website": "https://www.tcu.edu.tw/",
+    "address_vi": "Hoa Liên, Miền Đông, Đài Loan",
+    "gallery": [
+      "/schools/tcu/tcu-1.jpg",
+      "/schools/tcu/tcu-2.jpg",
+      "/schools/tcu/tcu-3.jpg",
+      "/schools/tcu/tcu-4.jpg"
+    ]
   }
 ]

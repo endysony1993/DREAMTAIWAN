@@ -19,7 +19,7 @@
       "/NTU3.jpg",
       "/NTU4.jpg"
     ],
-    "intro_vi": "Đại học Quốc Gia Đài Loan (NTU) là trường đại học hàng đầu tại Đài Loan, nổi tiếng với chất lượng giảng dạy, nghiên cứu và mạng lưới cựu sinh viên rộng khắp. Khuôn viên chính nằm tại trung tâm Đài Bắc, thuận tiện cho sinh hoạt, học tập và cơ hội thực tập. NTU có thế mạnh đa ngành từ khoa học tự nhiên, kỹ thuật, kinh tế đến khoa học xã hội, thu hút đông đảo sinh viên quốc tế mỗi năm.",
+    "intro_vi": "Đại học Quốc Gia Đài Loan là đại học quốc lập lâu đời và toàn diện nhất Đài Loan, nằm ở Đài Bắc. Trường thường được xem là đại học nghiên cứu tiêu biểu và danh giá nhất của Đài Loan.\n\nLợi thế của Đại học Quốc Gia Đài Loan là độ rộng và độ mạnh gần như toàn diện: y khoa, kỹ thuật, máy tính, luật, kinh doanh, khoa học sự sống, nông nghiệp, nhân văn, xã hội và nghiên cứu liên ngành. Trường hợp với sinh viên học lực rất tốt, muốn môi trường cạnh tranh, nhiều tài nguyên nghiên cứu và cơ hội học tiếp cao. Đi kèm với đó là yêu cầu đầu vào và khối lượng học thường cao.",
     "map_embed_url": "https://www.google.com/maps?q=National+Taiwan+University&output=embed"
   },
   "systems": {
@@ -31,13 +31,30 @@
     "he-ngon-ngu": {
       "enabled": true,
       "has_content": true,
-      "intakes": ["1", "4", "7", "10"],
+      "intakes": [
+        "1",
+        "4",
+        "7",
+        "10"
+      ],
       "tuition_range": "Khoảng 28.000–32.000 ĐT/kỳ (tham khảo)",
       "application_deadlines": [
-        { "season": "Kỳ Xuân ", "deadline": "2025-12-07" },
-        { "season": "Kỳ Hè ", "deadline": "2026-03-09" },
-        { "season": "Kỳ Thu ", "deadline": "2026-06-08" },
-        { "season": "Kỳ Đông ", "deadline": "2026-09-07" }
+        {
+          "season": "Kỳ Xuân ",
+          "deadline": "2025-12-07"
+        },
+        {
+          "season": "Kỳ Hè ",
+          "deadline": "2026-03-09"
+        },
+        {
+          "season": "Kỳ Thu ",
+          "deadline": "2026-06-08"
+        },
+        {
+          "season": "Kỳ Đông ",
+          "deadline": "2026-09-07"
+        }
       ],
       "requirements": [
         {
@@ -53,10 +70,22 @@
         }
       ],
       "tuition_terms": [
-        { "key": "spring", "label": "Kỳ Xuân (12 tuần)" },
-        { "key": "summer", "label": "Kỳ Hè (12 tuần)" },
-        { "key": "fall", "label": "Kỳ Thu (12 tuần)" },
-        { "key": "winter", "label": "Kỳ Đông (10 tuần)" }
+        {
+          "key": "spring",
+          "label": "Kỳ Xuân (12 tuần)"
+        },
+        {
+          "key": "summer",
+          "label": "Kỳ Hè (12 tuần)"
+        },
+        {
+          "key": "fall",
+          "label": "Kỳ Thu (12 tuần)"
+        },
+        {
+          "key": "winter",
+          "label": "Kỳ Đông (10 tuần)"
+        }
       ],
       "tuition_tracks": [
         {
@@ -68,8 +97,7 @@
             "fall": " 45,000 TWD",
             "winter": " 38,500 TWD"
           }
-       }
-        
+        }
       ]
     },
     "he-dai-hoc": {
@@ -79,8 +107,14 @@
       "tuition_note_vi": "Mức phí có thể thay đổi theo từng năm học.",
       "application_rounds": {
         "headers": [
-          { "key": "round", "label_vi": "Đợt" },
-          { "key": "sep", "label_vi": "Kỳ nhập học Tháng 9" }
+          {
+            "key": "round",
+            "label_vi": "Đợt"
+          },
+          {
+            "key": "sep",
+            "label_vi": "Kỳ nhập học Tháng 9"
+          }
         ],
         "rows": [
           {
@@ -107,7 +141,9 @@
           "faculty_vi": "Khoa Văn học",
           "major_vi": "Văn học Trung Quốc",
           "major_en": "Chinese Literature",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-foreign-languages-literatures",
@@ -115,7 +151,10 @@
           "faculty_vi": "Khoa Văn học",
           "major_vi": "Ngoại ngữ & Văn học",
           "major_en": "Foreign Languages & Literatures",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-history",
@@ -123,7 +162,9 @@
           "faculty_vi": "Khoa Văn học",
           "major_vi": "Lịch sử",
           "major_en": "History",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-philosophy",
@@ -131,7 +172,9 @@
           "faculty_vi": "Khoa Văn học",
           "major_vi": "Triết học",
           "major_en": "Philosophy",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-anthropology",
@@ -139,7 +182,9 @@
           "faculty_vi": "Khoa Văn học",
           "major_vi": "Nhân loại học",
           "major_en": "Anthropology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-library-information-science",
@@ -147,7 +192,9 @@
           "faculty_vi": "Khoa Văn học",
           "major_vi": "Thư   & Thông tin học",
           "major_en": "Library & Information Science",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-japanese-language-literature",
@@ -155,7 +202,9 @@
           "faculty_vi": "Khoa Văn học",
           "major_vi": "Ngôn ngữ & Văn học Nhật Bản",
           "major_en": "Japanese Language & Literature",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-drama-theatre",
@@ -163,16 +212,20 @@
           "faculty_vi": "Khoa Văn học",
           "major_vi": "Kịch & Nghệ thuật sân khấu",
           "major_en": "Drama & Theatre",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-bachelor-political-science",
           "level": "bachelor",
           "faculty_vi": "Khoa học Xã hội",
           "major_vi": "Khoa học Chính trị",
           "major_en": "Political Science",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-economics",
@@ -180,7 +233,10 @@
           "faculty_vi": "Khoa học Xã hội",
           "major_vi": "Kinh tế học",
           "major_en": "Economics",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-sociology",
@@ -188,7 +244,9 @@
           "faculty_vi": "Khoa học Xã hội",
           "major_vi": "Xã hội học",
           "major_en": "Sociology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-social-work",
@@ -196,16 +254,19 @@
           "faculty_vi": "Khoa học Xã hội",
           "major_vi": "Công tác Xã hội",
           "major_en": "Social Work",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-bachelor-mathematics",
           "level": "bachelor",
           "faculty_vi": "Khoa học Tự nhiên",
           "major_vi": "Toán học",
           "major_en": "Mathematics",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-physics",
@@ -213,7 +274,9 @@
           "faculty_vi": "Khoa học Tự nhiên",
           "major_vi": "Vật lý",
           "major_en": "Physics",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-chemistry",
@@ -221,7 +284,9 @@
           "faculty_vi": "Khoa học Tự nhiên",
           "major_vi": "Hóa học",
           "major_en": "Chemistry",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-geosciences",
@@ -229,7 +294,9 @@
           "faculty_vi": "Khoa học Tự nhiên",
           "major_vi": "Khoa học Trái đất",
           "major_en": "Geosciences",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-atmospheric-sciences",
@@ -237,7 +304,9 @@
           "faculty_vi": "Khoa học Tự nhiên",
           "major_vi": "Khoa học Khí quyển",
           "major_en": "Atmospheric Sciences",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-psychology",
@@ -245,7 +314,10 @@
           "faculty_vi": "Khoa học Tự nhiên",
           "major_vi": "Tâm lý học",
           "major_en": "Psychology",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-geography",
@@ -253,16 +325,20 @@
           "faculty_vi": "Khoa học Tự nhiên",
           "major_vi": "Địa lý học",
           "major_en": "Geography",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-bachelor-civil-engineering",
           "level": "bachelor",
           "faculty_vi": "Khoa Kỹ thuật",
           "major_vi": "Kỹ thuật Xây dựng",
           "major_en": "Civil Engineering",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-mechanical-engineering",
@@ -270,7 +346,9 @@
           "faculty_vi": "Khoa Kỹ thuật",
           "major_vi": "Kỹ thuật Cơ khí",
           "major_en": "Mechanical Engineering",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-chemical-engineering",
@@ -278,7 +356,9 @@
           "faculty_vi": "Khoa Kỹ thuật",
           "major_vi": "Kỹ thuật Hóa học",
           "major_en": "Chemical Engineering",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-engineering-science-ocean-engineering",
@@ -286,7 +366,9 @@
           "faculty_vi": "Khoa Kỹ thuật",
           "major_vi": "Khoa học & Kỹ thuật Đại dương",
           "major_en": "Engineering Science & Ocean Engineering",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-materials-science-engineering",
@@ -294,7 +376,9 @@
           "faculty_vi": "Khoa Kỹ thuật",
           "major_vi": "Kỹ thuật Vật liệu",
           "major_en": "Materials Science & Engineering",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-biomedical-engineering",
@@ -302,16 +386,20 @@
           "faculty_vi": "Khoa Kỹ thuật",
           "major_vi": "Kỹ thuật Y sinh",
           "major_en": "Biomedical Engineering",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-bachelor-business-administration",
           "level": "bachelor",
           "faculty_vi": "Khoa Quản lý",
           "major_vi": "Quản trị Kinh doanh",
           "major_en": "Business Administration",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-accounting",
@@ -319,7 +407,10 @@
           "faculty_vi": "Khoa Quản lý",
           "major_vi": "Kế toán",
           "major_en": "Accounting",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-finance",
@@ -327,7 +418,10 @@
           "faculty_vi": "Khoa Quản lý",
           "major_vi": "Tài chính",
           "major_en": "Finance",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-information-management",
@@ -335,7 +429,10 @@
           "faculty_vi": "Khoa Quản lý",
           "major_vi": "Quản lý Thông tin",
           "major_en": "Information Management",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-international-business",
@@ -343,16 +440,20 @@
           "faculty_vi": "Khoa Quản lý",
           "major_vi": "Kinh doanh Quốc tế",
           "major_en": "International Business",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-bachelor-agricultural-chemistry",
           "level": "bachelor",
           "faculty_vi": "Khoa Tài nguyên Sinh học & Nông nghiệp",
           "major_vi": "Hóa học Nông nghiệp",
           "major_en": "Agricultural Chemistry",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-agronomy",
@@ -360,7 +461,9 @@
           "faculty_vi": "Khoa Tài nguyên Sinh học & Nông nghiệp",
           "major_vi": "Nông học",
           "major_en": "Agronomy",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-animal-science-technology",
@@ -368,7 +471,9 @@
           "faculty_vi": "Khoa Tài nguyên Sinh học & Nông nghiệp",
           "major_vi": "Khoa học Chăn nuôi",
           "major_en": "Animal Science & Technology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-horticulture",
@@ -376,7 +481,9 @@
           "faculty_vi": "Khoa Tài nguyên Sinh học & Nông nghiệp",
           "major_vi": "Làm vườn",
           "major_en": "Horticulture",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-plant-pathology-microbiology",
@@ -384,7 +491,9 @@
           "faculty_vi": "Khoa Tài nguyên Sinh học & Nông nghiệp",
           "major_vi": "Bệnh học & Vi sinh vật cây trồng",
           "major_en": "Plant Pathology & Microbiology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-biotechnology-food-nutrition",
@@ -392,25 +501,32 @@
           "faculty_vi": "Khoa Tài nguyên Sinh học & Nông nghiệp",
           "major_vi": "Công nghệ Sinh học & Dinh dưỡng Thực phẩm",
           "major_en": "Biotechnology & Food Nutrition",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-bachelor-public-health",
           "level": "bachelor",
           "faculty_vi": "Khoa Y tế Công cộng",
           "major_vi": "Y tế Công cộng",
           "major_en": "Public Health",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-bachelor-electrical-engineering",
           "level": "bachelor",
           "faculty_vi": "Khoa Điện – Điện tử & Khoa học Máy tính",
           "major_vi": "Kỹ thuật Điện",
           "major_en": "Electrical Engineering",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-bachelor-computer-science-information-engineering",
@@ -418,7 +534,10 @@
           "faculty_vi": "Khoa Điện – Điện tử & Khoa học Máy tính",
           "major_vi": "Khoa học Máy tính & Kỹ thuật Thông tin",
           "major_en": "Computer Science & Information Engineering",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         }
       ],
       "scholarships": [
@@ -501,8 +620,14 @@
         }
       ]
     },
-    "he-thac-si": { "enabled": false, "has_content": false },
-    "he-tien-si": { "enabled": false, "has_content": false },
+    "he-thac-si": {
+      "enabled": false,
+      "has_content": false
+    },
+    "he-tien-si": {
+      "enabled": false,
+      "has_content": false
+    },
     "he-thac-si-tien-si": {
       "enabled": true,
       "has_content": true,
@@ -510,9 +635,18 @@
       "tuition_note_vi": "Mức phí có thể thay đổi theo từng năm học.",
       "application_rounds": {
         "headers": [
-          { "key": "round", "label_vi": "Đợt" },
-          { "key": "feb", "label_vi": "Kỳ nhập học Tháng 2" },
-          { "key": "sep", "label_vi": "Kỳ nhập học Tháng 9" }
+          {
+            "key": "round",
+            "label_vi": "Đợt"
+          },
+          {
+            "key": "feb",
+            "label_vi": "Kỳ nhập học Tháng 2"
+          },
+          {
+            "key": "sep",
+            "label_vi": "Kỳ nhập học Tháng 9"
+          }
         ],
         "rows": [
           {
@@ -538,7 +672,9 @@
           "faculty_vi": "Khoa học Xã hội",
           "major_vi": "  Nghiên cứu Phát triển Quốc gia",
           "major_en": "Graduate Institute of National Development",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-social-journalism",
@@ -546,7 +682,9 @@
           "faculty_vi": "Khoa học Xã hội",
           "major_vi": "  Báo chí",
           "major_en": "Graduate Institute of Journalism",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-social-public-policy",
@@ -554,7 +692,9 @@
           "faculty_vi": "Khoa học Xã hội",
           "major_vi": "  Chính sách Công",
           "major_en": "Graduate Institute of Public Policy",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-social-political-science",
@@ -562,7 +702,9 @@
           "faculty_vi": "Khoa học Xã hội",
           "major_vi": "  Khoa học Chính trị",
           "major_en": "Graduate Institute of Political Science",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-social-economics",
@@ -570,7 +712,9 @@
           "faculty_vi": "Khoa học Xã hội",
           "major_vi": "  Kinh tế học",
           "major_en": "Graduate Institute of Economics",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-social-sociology",
@@ -578,7 +722,9 @@
           "faculty_vi": "Khoa học Xã hội",
           "major_vi": "  Xã hội học",
           "major_en": "Graduate Institute of Sociology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-social-social-work",
@@ -586,7 +732,9 @@
           "faculty_vi": "Khoa học Xã hội",
           "major_vi": "  Công tác Xã hội",
           "major_en": "Graduate Institute of Social Work",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-social-china-studies",
@@ -594,16 +742,19 @@
           "faculty_vi": "Khoa học Xã hội",
           "major_vi": "Trung tâm Nghiên cứu Trung Quốc",
           "major_en": "Center for China Studies",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-grad-ee-optical-electronics",
           "level": "graduate",
           "faculty_vi": "Khoa Điện – Điện tử & Khoa học Máy tính",
           "major_vi": "  Quang điện tử",
           "major_en": "Graduate Institute of Photonics and Optoelectronics",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-ee-communications-engineering",
@@ -611,7 +762,9 @@
           "faculty_vi": "Khoa Điện – Điện tử & Khoa học Máy tính",
           "major_vi": "  Kỹ thuật Truyền thông",
           "major_en": "Graduate Institute of Communication Engineering",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-ee-electronics",
@@ -619,7 +772,9 @@
           "faculty_vi": "Khoa Điện – Điện tử & Khoa học Máy tính",
           "major_vi": "  Điện tử",
           "major_en": "Graduate Institute of Electronics Engineering",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-ee-networking-multimedia",
@@ -627,16 +782,19 @@
           "faculty_vi": "Khoa Điện – Điện tử & Khoa học Máy tính",
           "major_vi": "  Mạng & Đa phương tiện",
           "major_en": "Graduate Institute of Networking and Multimedia",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-grad-medicine-clinical-dentistry",
           "level": "graduate",
           "faculty_vi": "Khoa Y",
           "major_vi": "  Nha khoa Lâm sàng",
           "major_en": "Graduate Institute of Clinical Dentistry",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-medicine-oral-biology",
@@ -644,7 +802,9 @@
           "faculty_vi": "Khoa Y",
           "major_vi": "  Sinh học Răng miệng",
           "major_en": "Graduate Institute of Oral Biology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-medicine-clinical-pharmacy",
@@ -652,7 +812,9 @@
           "faculty_vi": "Khoa Y",
           "major_vi": "  Dược Lâm sàng",
           "major_en": "Graduate Institute of Clinical Pharmacy",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-medicine-clinical-medicine",
@@ -660,7 +822,9 @@
           "faculty_vi": "Khoa Y",
           "major_vi": "  Y học Lâm sàng",
           "major_en": "Graduate Institute of Clinical Medicine",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-medicine-toxicology",
@@ -668,7 +832,9 @@
           "faculty_vi": "Khoa Y",
           "major_vi": "  Độc chất học",
           "major_en": "Graduate Institute of Toxicology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-medicine-immunology",
@@ -676,7 +842,10 @@
           "faculty_vi": "Khoa Y",
           "major_vi": "  Miễn dịch học",
           "major_en": "Graduate Institute of Immunology",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-medicine-oncology",
@@ -684,7 +853,9 @@
           "faculty_vi": "Khoa Y",
           "major_vi": "  Ung thư học",
           "major_en": "Graduate Institute of Oncology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-medicine-brain-mind-sciences",
@@ -692,7 +863,10 @@
           "faculty_vi": "Khoa Y",
           "major_vi": "  Khoa học Não & Tâm trí",
           "major_en": "Graduate Institute of Brain and Mind Sciences",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-medicine-molecular-medicine",
@@ -700,7 +874,9 @@
           "faculty_vi": "Khoa Y",
           "major_vi": "  Y học Phân tử",
           "major_en": "Graduate Institute of Molecular Medicine",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-medicine-biomedical-engineering-imaging",
@@ -708,7 +884,9 @@
           "faculty_vi": "Khoa Y",
           "major_vi": "  Thiết bị & Hình ảnh Y học",
           "major_en": "Graduate Institute of Biomedical Engineering and Imaging",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-medicine-pathology",
@@ -716,16 +894,19 @@
           "faculty_vi": "Khoa Y",
           "major_vi": "  Giải phẫu bệnh",
           "major_en": "Graduate Institute of Pathology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-grad-bioresources-comparative-pathobiology",
           "level": "graduate",
           "faculty_vi": "Khoa Tài nguyên Sinh học & Nông nghiệp",
           "major_vi": "  Bệnh học & Sinh học So sánh",
           "major_en": "Graduate Institute of Comparative Pathobiology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-bioresources-bio-industrial-mechatronics",
@@ -733,7 +914,9 @@
           "faculty_vi": "Khoa Tài nguyên Sinh học & Nông nghiệp",
           "major_vi": "  Cơ điện sinh học công nghiệp",
           "major_en": "Graduate Institute of Bio-Industrial Mechatronics Engineering",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-bioresources-animal-science-technology",
@@ -741,7 +924,9 @@
           "faculty_vi": "Khoa Tài nguyên Sinh học & Nông nghiệp",
           "major_vi": "  Khoa học & Công nghệ Chăn nuôi",
           "major_en": "Graduate Institute of Animal Science and Technology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-bioresources-agricultural-chemistry",
@@ -749,7 +934,9 @@
           "faculty_vi": "Khoa Tài nguyên Sinh học & Nông nghiệp",
           "major_vi": "  Hóa học Nông nghiệp",
           "major_en": "Graduate Institute of Agricultural Chemistry",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-bioresources-entomology",
@@ -757,7 +944,9 @@
           "faculty_vi": "Khoa Tài nguyên Sinh học & Nông nghiệp",
           "major_vi": "  Côn trùng học",
           "major_en": "Graduate Institute of Entomology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-bioresources-plant-pathology-microbiology",
@@ -765,7 +954,9 @@
           "faculty_vi": "Khoa Tài nguyên Sinh học & Nông nghiệp",
           "major_vi": "  Bệnh học & Vi sinh vật cây trồng",
           "major_en": "Graduate Institute of Plant Pathology and Microbiology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-bioresources-horticulture",
@@ -773,7 +964,9 @@
           "faculty_vi": "Khoa Tài nguyên Sinh học & Nông nghiệp",
           "major_vi": "  Khoa học Làm vườn",
           "major_en": "Graduate Institute of Horticulture",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-bioresources-agricultural-econ",
@@ -781,16 +974,20 @@
           "faculty_vi": "Khoa Tài nguyên Sinh học & Nông nghiệp",
           "major_vi": "  Kinh tế & Tài nguyên Nông nghiệp",
           "major_en": "Graduate Institute of Agricultural Economics",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-grad-public-health-epidemiology-preventive-medicine",
           "level": "graduate",
           "faculty_vi": "Khoa Y tế Công cộng",
           "major_vi": "  Dịch tễ & Y học Dự phòng",
           "major_en": "Institute of Epidemiology and Preventive Medicine",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-public-health-environmental-occupational-health",
@@ -798,7 +995,9 @@
           "faculty_vi": "Khoa Y tế Công cộng",
           "major_vi": "  Sức khỏe Môi trường & Nghề nghiệp",
           "major_en": "Institute of Environmental and Occupational Health Sciences",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-public-health-health-policy-management",
@@ -806,7 +1005,9 @@
           "faculty_vi": "Khoa Y tế Công cộng",
           "major_vi": "  Chính sách & Quản lý Y tế",
           "major_en": "Institute of Health Policy and Management",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-public-health-global-health",
@@ -814,7 +1015,10 @@
           "faculty_vi": "Khoa Y tế Công cộng",
           "major_vi": "  Y tế Toàn cầu",
           "major_en": "Institute of Global Health",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-public-health-food-safety-health",
@@ -822,7 +1026,9 @@
           "faculty_vi": "Khoa Y tế Công cộng",
           "major_vi": "  An toàn Thực phẩm & Sức khỏe",
           "major_en": "Institute of Food Safety and Health",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-public-health-health-data-analytics",
@@ -830,16 +1036,20 @@
           "faculty_vi": "Khoa Y tế Công cộng",
           "major_vi": "  Phân tích Dữ liệu Y tế",
           "major_en": "Institute of Health Data Analytics",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-grad-science-mathematics",
           "level": "graduate",
           "faculty_vi": "Khoa học Tự nhiên",
           "major_vi": "  Toán học",
           "major_en": "Institute of Mathematics",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-science-physics",
@@ -847,7 +1057,9 @@
           "faculty_vi": "Khoa học Tự nhiên",
           "major_vi": "  Vật lý",
           "major_en": "Institute of Physics",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-science-chemistry",
@@ -855,7 +1067,9 @@
           "faculty_vi": "Khoa học Tự nhiên",
           "major_vi": "  Hóa học",
           "major_en": "Institute of Chemistry",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-science-earth-sciences",
@@ -863,7 +1077,9 @@
           "faculty_vi": "Khoa học Tự nhiên",
           "major_vi": "  Khoa học Trái đất",
           "major_en": "Institute of Earth Sciences",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-science-atmospheric-sciences",
@@ -871,7 +1087,9 @@
           "faculty_vi": "Khoa học Tự nhiên",
           "major_vi": "  Khoa học Khí quyển",
           "major_en": "Institute of Atmospheric Sciences",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-science-psychology",
@@ -879,7 +1097,9 @@
           "faculty_vi": "Khoa học Tự nhiên",
           "major_vi": "  Tâm lý học",
           "major_en": "Institute of Psychology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-science-geography",
@@ -887,16 +1107,19 @@
           "faculty_vi": "Khoa học Tự nhiên",
           "major_vi": "  Địa lý học",
           "major_en": "Institute of Geography",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-grad-management-business-admin",
           "level": "graduate",
           "faculty_vi": "Khoa Quản lý",
           "major_vi": "  Quản lý",
           "major_en": "Graduate Institute of Business Administration",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-management-finance",
@@ -904,7 +1127,9 @@
           "faculty_vi": "Khoa Quản lý",
           "major_vi": "  Tài chính",
           "major_en": "Graduate Institute of Finance",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-management-information-management",
@@ -912,7 +1137,9 @@
           "faculty_vi": "Khoa Quản lý",
           "major_vi": "  Quản lý Thông tin",
           "major_en": "Graduate Institute of Information Management",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-management-international-business",
@@ -920,7 +1147,9 @@
           "faculty_vi": "Khoa Quản lý",
           "major_vi": "  Kinh doanh Quốc tế",
           "major_en": "Graduate Institute of International Business",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-management-global-business-strategy",
@@ -928,7 +1157,10 @@
           "faculty_vi": "Khoa Quản lý",
           "major_vi": "  Chiến lược & Kinh doanh Toàn cầu",
           "major_en": "Graduate Institute of Global Business Strategy",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-management-accounting",
@@ -936,16 +1168,19 @@
           "faculty_vi": "Khoa Quản lý",
           "major_vi": "  Kế toán & Quyết định Quản lý",
           "major_en": "Graduate Institute of Accounting and Management Decisions",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-grad-engineering-applied-mechanics",
           "level": "graduate",
           "faculty_vi": "Khoa Kỹ thuật",
           "major_vi": "  Cơ học Ứng dụng",
           "major_en": "Institute of Applied Mechanics",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-engineering-building-planning",
@@ -953,7 +1188,9 @@
           "faculty_vi": "Khoa Kỹ thuật",
           "major_vi": "  Xây dựng & Quy hoạch",
           "major_en": "Institute of Building and Planning",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-engineering-industrial-engineering-management",
@@ -961,7 +1198,9 @@
           "faculty_vi": "Khoa Kỹ thuật",
           "major_vi": "  Kỹ thuật Công nghiệp",
           "major_en": "Department of Industrial Engineering and Management",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-engineering-green-materials-precision-devices-phd",
@@ -969,7 +1208,10 @@
           "faculty_vi": "Khoa Kỹ thuật",
           "major_vi": "Chương trình Tiến sĩ Vật liệu Xanh & Thiết bị Chính xác",
           "major_en": "PhD Program in Green Materials and Precision Devices",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-engineering-tigp-molecular-science-technology",
@@ -977,7 +1219,10 @@
           "faculty_vi": "Khoa Kỹ thuật",
           "major_vi": "Chương trình Quốc tế Khoa học & Công nghệ Phân tử (TIGP)",
           "major_en": "International Graduate Program in Molecular Science and Technology (TIGP)",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-engineering-tigp-molecular-science-technology-track",
@@ -985,7 +1230,10 @@
           "faculty_vi": "Khoa Kỹ thuật",
           "major_vi": "TIGP – Khoa học & Công nghệ Phân tử",
           "major_en": "TIGP - Molecular Science and Technology",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-engineering-tigp-sustainable-chemical-science-tech",
@@ -993,16 +1241,20 @@
           "faculty_vi": "Khoa Kỹ thuật",
           "major_vi": "TIGP – Khoa học & Công nghệ Hóa học Bền vững",
           "major_en": "TIGP - Sustainable Chemical Science and Technology",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-grad-law-law",
           "level": "graduate",
           "faculty_vi": "Khoa Luật",
           "major_vi": "  Luật",
           "major_en": "Graduate Institute of Law",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-law-legal-studies",
@@ -1010,16 +1262,19 @@
           "faculty_vi": "Khoa Luật",
           "major_vi": "  Nghiên cứu Pháp lý",
           "major_en": "Graduate Institute of Legal Studies",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
-
         {
           "id": "ntu-grad-life-science-molecular-cellular-biology",
           "level": "graduate",
           "faculty_vi": "Khoa học Sự sống",
           "major_vi": "  Sinh học Phân tử & Tế bào",
           "major_en": "Graduate Institute of Molecular and Cellular Biology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-life-science-ecology-evolutionary-biology",
@@ -1027,7 +1282,9 @@
           "faculty_vi": "Khoa học Sự sống",
           "major_vi": "  Sinh thái & Tiến hóa",
           "major_en": "Graduate Institute of Ecology and Evolutionary Biology",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-life-science-fisheries-science",
@@ -1035,7 +1292,9 @@
           "faculty_vi": "Khoa học Sự sống",
           "major_vi": "  Khoa học Thủy sản",
           "major_en": "Graduate Institute of Fisheries Science",
-          "instruction_lang": ["zh"]
+          "instruction_lang": [
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-life-science-biotechnology-bioinformatics",
@@ -1043,7 +1302,10 @@
           "faculty_vi": "Khoa học Sự sống",
           "major_vi": "  Công nghệ Sinh học & Tin sinh học",
           "major_en": "Graduate Institute of Biotechnology and Bioinformatics",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         },
         {
           "id": "ntu-grad-life-science-applied-physics-tigp",
@@ -1051,7 +1313,10 @@
           "faculty_vi": "Khoa học Sự sống",
           "major_vi": "  Vật lý Ứng dụng (TIGP)",
           "major_en": "Graduate Institute of Applied Physics (TIGP)",
-          "instruction_lang": ["en", "zh"]
+          "instruction_lang": [
+            "en",
+            "zh"
+          ]
         }
       ],
       "scholarships": [
@@ -1090,7 +1355,6 @@
           "label": "Yếu tố khác",
           "value": "Kinh nghiệm nghiên cứu hoặc thực tập liên quan.\nThành tích học thuật (giải thưởng, công trình nghiên cứu).\nCó thể có phỏng vấn trực tuyến với giáo sư hoặc hội đồng tuyển sinh."
         }
-        
       ],
       "tuition_rows": [
         {
@@ -1140,8 +1404,13 @@
         }
       ]
     },
-  
-    "he-exchange": { "enabled": false, "has_content": false },
-    "he-khac": { "enabled": false, "has_content": false }
+    "he-exchange": {
+      "enabled": false,
+      "has_content": false
+    },
+    "he-khac": {
+      "enabled": false,
+      "has_content": false
+    }
   }
 }

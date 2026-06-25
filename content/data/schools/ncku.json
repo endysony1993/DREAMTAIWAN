@@ -15,7 +15,7 @@
       "/images/demo/ncku/1.jpg",
       "/images/demo/ncku/2.jpg"
     ],
-    "intro_vi": "Đại học Quốc lập Thành Công (NCKU) là một trong những trường đại học danh tiếng nhất tại Đài Loan, nổi bật với thế mạnh về kỹ thuật, khoa học và nghiên cứu ứng dụng. Trường nằm tại trung tâm thành phố Đài Nam với môi trường học tập hiện đại, giàu truyền thống học thuật và cộng đồng sinh viên quốc tế sôi động.",
+    "intro_vi": "Đại học Quốc lập Thành Công là một trong các đại học nghiên cứu quốc lập hàng đầu Đài Loan, nằm ở Đài Nam. Trường nổi bật ở kỹ thuật, điện - máy tính, y khoa, quản trị, quy hoạch - thiết kế, khoa học, xã hội, nhân văn và công nghệ sinh học.\n\nLợi thế lớn nhất của Đại học Quốc lập Thành Công là kỹ thuật và nghiên cứu ứng dụng, cộng thêm y khoa, kiến trúc, quy hoạch và thiết kế cũng rất đáng chú ý. Trường rất hợp với sinh viên muốn học kỹ thuật, máy tính, điện, y, kiến trúc, quy hoạch đô thị, thiết kế công nghiệp hoặc muốn đi theo hướng nghiên cứu. Đài Nam cũng là điểm cộng nếu muốn chi phí sống thấp hơn và môi trường văn hóa đậm hơn.",
     "map_embed_url": "https://www.google.com/maps?q=National+Cheng+Kung+University&output=embed"
   },
   "systems": {
@@ -27,11 +27,19 @@
     "he-ngon-ngu": {
       "enabled": true,
       "has_content": true,
-      "intakes": ["3", "6", "9", "12"],
+      "intakes": [
+        "3",
+        "6",
+        "9",
+        "12"
+      ],
       "tuition_range": "29.200–32.000 ĐT/kỳ",
       "application_deadlines": [],
       "requirements": [
-        { "label": "Trình độ học vấn", "value": "Không yêu cầu đầu vào, xếp lớp theo bài test đầu khóa" }
+        {
+          "label": "Trình độ học vấn",
+          "value": "Không yêu cầu đầu vào, xếp lớp theo bài test đầu khóa"
+        }
       ],
       "programs": [
         {
@@ -41,12 +49,33 @@
         }
       ]
     },
-    "he-dai-hoc": { "enabled": false, "has_content": false },
-    "he-thac-si": { "enabled": false, "has_content": false },
-    "he-tien-si": { "enabled": false, "has_content": false },
-    "he-du-bi-1-4": { "enabled": false, "has_content": false },
-    "he-vua-hoc-vua-lam": { "enabled": false, "has_content": false },
-    "he-exchange": { "enabled": false, "has_content": false },
-    "he-khac": { "enabled": false, "has_content": false }
+    "he-dai-hoc": {
+      "enabled": false,
+      "has_content": false
+    },
+    "he-thac-si": {
+      "enabled": false,
+      "has_content": false
+    },
+    "he-tien-si": {
+      "enabled": false,
+      "has_content": false
+    },
+    "he-du-bi-1-4": {
+      "enabled": false,
+      "has_content": false
+    },
+    "he-vua-hoc-vua-lam": {
+      "enabled": false,
+      "has_content": false
+    },
+    "he-exchange": {
+      "enabled": false,
+      "has_content": false
+    },
+    "he-khac": {
+      "enabled": false,
+      "has_content": false
+    }
   }
 }
